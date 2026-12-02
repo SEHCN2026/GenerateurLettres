@@ -14,7 +14,7 @@ const lettre201 = {
         "620, rue Jalbert",
         "Baie-Comeau (Qc)  G5C 0B8"
     ],
-    "objet": "OBJET : Avis officiel de démission TEST",
+    "objet": "OBJET : Avis officiel de démission",
     "salutation": "Madame,",
     "paragraphes": [
         "La présente est pour vous aviser, conformément à la convention collective en vigueur, de ma démission comme enseignant(e) au Centre de services scolaire de l’Estuaire.",
