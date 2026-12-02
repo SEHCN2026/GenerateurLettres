@@ -3,7 +3,7 @@
    1. CONFIGURATION
 ============================================================ */
 
-const MODE_DEVELOPPEMENT = true;
+const MODE_DEVELOPPEMENT = false;
 
 const URL_WORKER =
     "https://admin-generateur-lettres.xavier-37f.workers.dev";
@@ -443,6 +443,8 @@ const boutonFermerApercuMutation =
 
 let modeleActuel = null;
 
+let jetonSession = null;
+
 let modeleOriginal = null;
 
 let cheminModeleActuel = null;
@@ -555,45 +557,18 @@ const CHEMIN_PDF_MUTATION =
 /* ============================================================
    COMMUNICATION AVEC LE WORKER — PDF DE MUTATION
 ============================================================ */
+async function communiquerAvecWorkerPDF(methode, donnees = null, chemin = null) {
 
-const CLE_MOT_DE_PASSE_WORKER = "admin_generateur_lettres_worker";
-
-function obtenirMotDePasseWorker() {
-
-    let motDePasseWorker = sessionStorage.getItem(
-        CLE_MOT_DE_PASSE_WORKER
-    );
-
-    if (!motDePasseWorker) {
-
-        motDePasseWorker = prompt(
-            "Entre le mot de passe d'administration pour autoriser cette opération :"
+    if (!jetonSession) {
+        throw new Error(
+            "La session d'administration est expirée. Veuillez vous reconnecter."
         );
-
-        if (!motDePasseWorker) {
-            throw new Error("Opération annulée.");
-        }
-
-        sessionStorage.setItem(
-            CLE_MOT_DE_PASSE_WORKER,
-            motDePasseWorker
-        );
-
     }
-
-    return motDePasseWorker;
-
-}
-
-
-async function communiquerAvecWorkerPDF(methode, donnees = null) {
-
-    const motDePasseWorker = obtenirMotDePasseWorker();
 
     const options = {
         method: methode,
         headers: {
-            "Authorization": `Bearer ${motDePasseWorker}`,
+            "Authorization": `Bearer ${jetonSession}`,
             "Content-Type": "application/json"
         }
     };
@@ -602,30 +577,28 @@ async function communiquerAvecWorkerPDF(methode, donnees = null) {
         options.body = JSON.stringify(donnees);
     }
 
-    const reponse = await fetch(
-        `${URL_WORKER}/api/fichier`,
-        options
-    );
+    const url = chemin
+        ? `${URL_WORKER}/api/fichier?path=${encodeURIComponent(chemin)}`
+        : `${URL_WORKER}/api/fichier`;
+
+    const reponse = await fetch(url, options);
 
     let resultat;
 
     try {
-	resultat = await reponse.json();
+        resultat = await reponse.json();
     } catch (erreur) {
-	throw new Error(
-	    "Le Worker a retourné une réponse invalide."
-	);
-
+        throw new Error(
+            "Le Worker a retourné une réponse invalide."
+        );
     }
 
     if (reponse.status === 401) {
 
-        sessionStorage.removeItem(
-            CLE_MOT_DE_PASSE_WORKER
-        );
+        jetonSession = null;
 
         throw new Error(
-            "Mot de passe incorrect ou accès refusé. Réessaie."
+            "La session d'administration est expirée. Veuillez vous reconnecter."
         );
 
     }
@@ -637,7 +610,6 @@ async function communiquerAvecWorkerPDF(methode, donnees = null) {
     }
 
     return resultat;
-
 }
 
 
@@ -1826,14 +1798,71 @@ function initialiserAdministration() {
 
 formulaireConnexion.addEventListener(
     "submit",
-    function(evenement) {
+    async function(evenement) {
 
         evenement.preventDefault();
 
-        erreurConnexion.textContent =
-            "La connexion sécurisée sera activée lors du branchement au Worker.";
+        const motDePasseSaisi = motDePasse.value;
 
-        erreurConnexion.hidden = false;
+        if (!motDePasseSaisi) {
+
+            erreurConnexion.textContent =
+                "Veuillez entrer le mot de passe d'administration.";
+
+            erreurConnexion.hidden = false;
+
+            return;
+
+        }
+
+        boutonConnexion.disabled = true;
+
+        erreurConnexion.hidden = true;
+
+        try {
+
+            const reponse = await fetch(
+                `${URL_WORKER}/api/login`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        password: motDePasseSaisi
+                    })
+                }
+            );
+
+            const resultat = await reponse.json();
+
+            if (!reponse.ok || !resultat.token) {
+                throw new Error(
+                    resultat.message || "Mot de passe incorrect."
+                );
+            }
+
+            jetonSession = resultat.token;
+
+            motDePasse.value = "";
+
+            sectionConnexion.hidden = true;
+
+            sectionAdministration.hidden = false;
+
+            initialiserMenus();
+
+        } catch (erreur) {
+
+            erreurConnexion.textContent = erreur.message;
+
+            erreurConnexion.hidden = false;
+
+        } finally {
+
+            boutonConnexion.disabled = false;
+
+        }
 
     }
 );
@@ -1842,6 +1871,8 @@ formulaireConnexion.addEventListener(
 boutonDeconnexion.addEventListener(
     "click",
     function() {
+
+	jetonSession = null;
 
         reinitialiserEditeur();
 
