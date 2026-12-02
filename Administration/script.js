@@ -683,11 +683,59 @@ function fermerApercuPDFMutation() {
    SÉLECTIONNER UN PDF POUR CONSULTATION
 ============================================================ */
 
-function consulterPDFMutation() {
+async function consulterPDFMutation() {
 
-    modeSelectionMutation = "consultation";
+    try {
 
-    fichierMutation.click();
+        afficherMessageMutation(
+            "Chargement du formulaire officiel...",
+            ""
+        );
+
+        const cheminPDF =
+            "../300_AffectationMutation/InscriptionChamp/Inscription/formulaire-mutation-volontaire.pdf";
+
+        const reponse = await fetch(cheminPDF);
+
+        if (!reponse.ok) {
+
+            throw new Error(
+                "Impossible de charger le formulaire officiel de mutation."
+            );
+
+        }
+
+        const donneesPDF = await reponse.blob();
+
+        const fichierPDF = new File(
+            [donneesPDF],
+            NOM_PDF_MUTATION,
+            {
+                type: "application/pdf"
+            }
+        );
+
+        afficherApercuPDFMutation(fichierPDF);
+
+        nomFichierMutation.textContent =
+            NOM_PDF_MUTATION;
+
+        statutFichierMutation.textContent =
+            "Formulaire officiel publié";
+
+        afficherMessageMutation(
+            "Le formulaire officiel actuellement publié est affiché.",
+            "succes"
+        );
+
+    } catch (erreur) {
+
+        afficherMessageMutation(
+            erreur.message,
+            "erreur"
+        );
+
+    }
 
 }
 
