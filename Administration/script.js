@@ -688,7 +688,7 @@ function consulterPDFMutation() {
     fermerApercuPDFMutation();
 
     visualiseurMutation.src =
-        "../300_AffectationMutation/InscriptionChamp/Inscription/formulaire-mutation-volontaire.pdf";
+        "../300_AffectationMutation/DemandeMutation/Mutation/formulaire-mutation-volontaire.pdf";
 
     apercuMutation.hidden = false;
 
