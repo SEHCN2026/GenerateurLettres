@@ -683,59 +683,30 @@ function fermerApercuPDFMutation() {
    SÉLECTIONNER UN PDF POUR CONSULTATION
 ============================================================ */
 
-async function consulterPDFMutation() {
+function consulterPDFMutation() {
 
-    try {
+    fermerApercuPDFMutation();
 
-        afficherMessageMutation(
-            "Chargement du formulaire officiel...",
-            ""
-        );
+    visualiseurMutation.src =
+        "../300_AffectationMutation/InscriptionChamp/Inscription/formulaire-mutation-volontaire.pdf";
 
-        const cheminPDF =
-            "../300_AffectationMutation/InscriptionChamp/Inscription/formulaire-mutation-volontaire.pdf";
+    apercuMutation.hidden = false;
 
-        const reponse = await fetch(cheminPDF);
+    nomFichierMutation.textContent =
+        NOM_PDF_MUTATION;
 
-        if (!reponse.ok) {
+    statutFichierMutation.textContent =
+        "Formulaire officiel publié";
 
-            throw new Error(
-                "Impossible de charger le formulaire officiel de mutation."
-            );
+    afficherMessageMutation(
+        "Le formulaire officiel actuellement publié est affiché.",
+        "succes"
+    );
 
-        }
-
-        const donneesPDF = await reponse.blob();
-
-        const fichierPDF = new File(
-            [donneesPDF],
-            NOM_PDF_MUTATION,
-            {
-                type: "application/pdf"
-            }
-        );
-
-        afficherApercuPDFMutation(fichierPDF);
-
-        nomFichierMutation.textContent =
-            NOM_PDF_MUTATION;
-
-        statutFichierMutation.textContent =
-            "Formulaire officiel publié";
-
-        afficherMessageMutation(
-            "Le formulaire officiel actuellement publié est affiché.",
-            "succes"
-        );
-
-    } catch (erreur) {
-
-        afficherMessageMutation(
-            erreur.message,
-            "erreur"
-        );
-
-    }
+    apercuMutation.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
 }
 
