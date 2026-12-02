@@ -22,7 +22,7 @@ const lettre201 = {
     ],
     "formulePolitesse": "Je vous remercie à l’avance et vous prie d’agréer, Madame, l’expression de mes sentiments les meilleurs.",
     "signature": "{{prenom}} {{nom}}",
-    "copieConforme": "Xavier Hainse, SEHCN gres"
+    "copieConforme": "Xavier Hainse, SEHCN"
 };
 
 window.MODELES_LETTRES = window.MODELES_LETTRES || {};
