@@ -540,12 +540,124 @@ function reinitialiserEditeur() {
 }
 
 
+
 /* ============================================================
    GESTION DU FORMULAIRE PDF DE MUTATION
 ============================================================ */
 
 const NOM_PDF_MUTATION =
     "formulaire-mutation-volontaire.pdf";
+
+const CHEMIN_PDF_MUTATION =
+    "300_AffectationMutation/DemandeMutation/Mutation/formulaire-mutation-volontaire.pdf";
+
+
+/* ============================================================
+   COMMUNIQUER AVEC LE WORKER
+============================================================ */
+
+async function communiquerAvecWorker(
+    endpoint,
+    methode = "GET",
+    donnees = null
+) {
+
+    const motDePasse = prompt(
+        "Entrez le mot de passe administrateur pour autoriser cette opération."
+    );
+
+    if (motDePasse === null || !motDePasse.trim()) {
+
+        throw new Error(
+            "Opération annulée : mot de passe non fourni."
+        );
+
+    }
+
+    const options = {
+
+        method: methode,
+
+        headers: {
+            "Authorization": `Bearer ${motDePasse}`,
+            "Content-Type": "application/json"
+        }
+
+    };
+
+    if (donnees !== null) {
+
+        options.body = JSON.stringify(donnees);
+
+    }
+
+    const reponse = await fetch(
+        `${URL_WORKER}${endpoint}`,
+        options
+    );
+
+    let resultat;
+
+    try {
+
+        resultat = await reponse.json();
+
+    } catch {
+
+        throw new Error(
+            "Le Worker a retourné une réponse invalide."
+        );
+
+    }
+
+    if (!reponse.ok || !resultat.success) {
+
+        throw new Error(
+            resultat.message ||
+            "Impossible de communiquer avec GitHub."
+        );
+
+    }
+
+    return resultat;
+
+}
+
+
+/* ============================================================
+   CONVERTIR UN FICHIER EN BASE64
+============================================================ */
+
+async function convertirFichierEnBase64(fichier) {
+
+    const donnees =
+        await fichier.arrayBuffer();
+
+    const octets =
+        new Uint8Array(donnees);
+
+    let binaire = "";
+
+    const tailleBloc = 32768;
+
+    for (
+        let i = 0;
+        i < octets.length;
+        i += tailleBloc
+    ) {
+
+        const bloc = octets.subarray(
+            i,
+            Math.min(i + tailleBloc, octets.length)
+        );
+
+        binaire += String.fromCharCode(...bloc);
+
+    }
+
+    return btoa(binaire);
+
+}
 
 
 /* ============================================================
@@ -577,17 +689,13 @@ async function validerFichierPDFMutation(fichier) {
 
     }
 
-
-    if (
-        !fichier.name.toLowerCase().endsWith(".pdf")
-    ) {
+    if (!fichier.name.toLowerCase().endsWith(".pdf")) {
 
         throw new Error(
             "Le fichier sélectionné doit être un PDF."
         );
 
     }
-
 
     if (fichier.size === 0) {
 
@@ -597,11 +705,11 @@ async function validerFichierPDFMutation(fichier) {
 
     }
 
+    const donnees =
+        await fichier.slice(0, 5).arrayBuffer();
 
-    const donnees = await fichier.slice(0, 5).arrayBuffer();
-
-    const signature = new TextDecoder().decode(donnees);
-
+    const signature =
+        new TextDecoder().decode(donnees);
 
     if (signature !== "%PDF-") {
 
@@ -610,7 +718,6 @@ async function validerFichierPDFMutation(fichier) {
         );
 
     }
-
 
     return true;
 
@@ -623,10 +730,6 @@ async function validerFichierPDFMutation(fichier) {
 
 function afficherApercuPDFMutation(fichier) {
 
-    /*
-        Libérer l'ancienne adresse temporaire.
-    */
-
     if (urlApercuMutation) {
 
         URL.revokeObjectURL(urlApercuMutation);
@@ -635,14 +738,8 @@ function afficherApercuPDFMutation(fichier) {
 
     }
 
-
-    /*
-        Créer une adresse temporaire pour le PDF.
-    */
-
     urlApercuMutation =
         URL.createObjectURL(fichier);
-
 
     visualiseurMutation.src =
         urlApercuMutation;
@@ -667,7 +764,6 @@ function fermerApercuPDFMutation() {
 
     visualiseurMutation.removeAttribute("src");
 
-
     if (urlApercuMutation) {
 
         URL.revokeObjectURL(urlApercuMutation);
@@ -680,33 +776,63 @@ function fermerApercuPDFMutation() {
 
 
 /* ============================================================
-   SÉLECTIONNER UN PDF POUR CONSULTATION
+   CONSULTER LE PDF PUBLIÉ
 ============================================================ */
 
-function consulterPDFMutation() {
+async function consulterPDFMutation() {
 
-    fermerApercuPDFMutation();
+    try {
 
-    visualiseurMutation.src =
-        "../300_AffectationMutation/DemandeMutation/Mutation/formulaire-mutation-volontaire.pdf";
+        afficherMessageMutation(
+            "Chargement du formulaire officiel...",
+            ""
+        );
 
-    apercuMutation.hidden = false;
+        const cheminPDF =
+            "../300_AffectationMutation/DemandeMutation/Mutation/formulaire-mutation-volontaire.pdf";
 
-    nomFichierMutation.textContent =
-        NOM_PDF_MUTATION;
+        const reponse = await fetch(cheminPDF);
 
-    statutFichierMutation.textContent =
-        "Formulaire officiel publié";
+        if (!reponse.ok) {
 
-    afficherMessageMutation(
-        "Le formulaire officiel actuellement publié est affiché.",
-        "succes"
-    );
+            throw new Error(
+                "Impossible de charger le formulaire officiel de mutation."
+            );
 
-    apercuMutation.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+        }
+
+        const donneesPDF =
+            await reponse.blob();
+
+        const fichierPDF = new File(
+            [donneesPDF],
+            NOM_PDF_MUTATION,
+            {
+                type: "application/pdf"
+            }
+        );
+
+        afficherApercuPDFMutation(fichierPDF);
+
+        nomFichierMutation.textContent =
+            NOM_PDF_MUTATION;
+
+        statutFichierMutation.textContent =
+            "Formulaire officiel publié";
+
+        afficherMessageMutation(
+            "Le formulaire officiel actuellement publié est affiché.",
+            "succes"
+        );
+
+    } catch (erreur) {
+
+        afficherMessageMutation(
+            erreur.message,
+            "erreur"
+        );
+
+    }
 
 }
 
@@ -736,36 +862,9 @@ async function traiterFichierMutation() {
         return;
     }
 
-
     try {
 
         await validerFichierPDFMutation(fichier);
-
-
-        /*
-            MODE CONSULTATION
-        */
-
-        if (modeSelectionMutation === "consultation") {
-
-            afficherApercuPDFMutation(fichier);
-
-            statutFichierMutation.textContent =
-                "PDF consulté localement";
-
-            afficherMessageMutation(
-                "Le formulaire PDF a été chargé pour consultation.",
-                "succes"
-            );
-
-            return;
-
-        }
-
-
-        /*
-            MODE REMPLACEMENT
-        */
 
         if (modeSelectionMutation === "remplacement") {
 
@@ -773,13 +872,12 @@ async function traiterFichierMutation() {
 
             ouvrirModale(
                 "Confirmer le remplacement du formulaire",
-                "Le nouveau PDF a été validé. Après confirmation, il sera téléchargé sous le nom « formulaire-mutation-volontaire.pdf ». Tu devras ensuite remplacer manuellement l'ancien fichier dans le dossier de la démarche.",
+                "Le nouveau PDF sera envoyé directement dans GitHub et remplacera le formulaire actuellement utilisé par la démarche.",
                 confirmerRemplacementPDFMutation,
-                "Télécharger le nouveau PDF"
+                "Remplacer le PDF"
             );
 
         }
-
 
     } catch (erreur) {
 
@@ -789,10 +887,6 @@ async function traiterFichierMutation() {
         );
 
     } finally {
-
-        /*
-            Permet de sélectionner de nouveau le même fichier.
-        */
 
         fichierMutation.value = "";
 
@@ -807,7 +901,7 @@ async function traiterFichierMutation() {
    CONFIRMER LE REMPLACEMENT DU PDF
 ============================================================ */
 
-function confirmerRemplacementPDFMutation() {
+async function confirmerRemplacementPDFMutation() {
 
     if (!fichierMutationEnAttente) {
 
@@ -817,73 +911,105 @@ function confirmerRemplacementPDFMutation() {
 
     }
 
+    afficherMessageMutation(
+        "Envoi du nouveau formulaire vers GitHub...",
+        ""
+    );
 
-    const urlTelechargement =
-        URL.createObjectURL(fichierMutationEnAttente);
+    if (fichierMutationEnAttente.size > 11_000_000) {
 
+        throw new Error(
+            "Le fichier est trop volumineux pour être envoyé par cette méthode. Choisissez un PDF de moins de 11 Mo."
+        );
 
-    const lien = document.createElement("a");
+    }
 
-    lien.href = urlTelechargement;
+    const contenuBase64 =
+        await convertirFichierEnBase64(
+            fichierMutationEnAttente
+        );
 
-    lien.download = NOM_PDF_MUTATION;
-
-    document.body.appendChild(lien);
-
-    lien.click();
-
-    lien.remove();
-
-
-    /*
-        Afficher le nouveau PDF dans l'aperçu.
-    */
+    await communiquerAvecWorker(
+        "/api/fichier",
+        "POST",
+        {
+            path: CHEMIN_PDF_MUTATION,
+            contentBase64: contenuBase64,
+            message: "Remplacement du formulaire officiel de mutation"
+        }
+    );
 
     afficherApercuPDFMutation(
         fichierMutationEnAttente
     );
 
-
     nomFichierMutation.textContent =
         NOM_PDF_MUTATION;
 
     statutFichierMutation.textContent =
-        "Nouveau PDF téléchargé — remplacement manuel requis";
-
-
-    afficherMessageMutation(
-        "Le nouveau PDF a été téléchargé. Remplace maintenant l'ancien fichier dans le dossier Mutation en conservant le nom formulaire-mutation-volontaire.pdf.",
-        "succes"
-    );
-
+        "Nouveau formulaire enregistré dans GitHub";
 
     fichierMutationEnAttente = null;
 
     fermerModale();
 
-
-    /*
-        Libérer l'adresse temporaire du téléchargement.
-    */
-
-    setTimeout(function() {
-
-        URL.revokeObjectURL(urlTelechargement);
-
-    }, 1000);
+    afficherMessageMutation(
+        "Le formulaire a été remplacé avec succès dans GitHub. Le site sera mis à jour après la publication du changement.",
+        "succes"
+    );
 
 }
 
 
 /* ============================================================
-   SUPPRESSION DU PDF
+   SUPPRIMER LE PDF
 ============================================================ */
 
 function supprimerPDFMutation() {
 
+    ouvrirModale(
+        "Confirmer la suppression du formulaire",
+        "Voulez-vous vraiment supprimer le formulaire officiel de mutation du dépôt GitHub? Cette opération retirera le fichier utilisé par la démarche.",
+        confirmerSuppressionPDFMutation,
+        "Supprimer définitivement"
+    );
+
+}
+
+
+/* ============================================================
+   CONFIRMER LA SUPPRESSION DU PDF
+============================================================ */
+
+async function confirmerSuppressionPDFMutation() {
+
     afficherMessageMutation(
-        "La suppression permanente du formulaire sera disponible lorsque le Worker d'administration sera configuré. Aucun fichier n'a été supprimé.",
-        "avertissement"
+        "Suppression du formulaire dans GitHub...",
+        ""
+    );
+
+    await communiquerAvecWorker(
+        "/api/fichier",
+        "DELETE",
+        {
+            path: CHEMIN_PDF_MUTATION,
+            message: "Suppression du formulaire officiel de mutation"
+        }
+    );
+
+    fermerApercuPDFMutation();
+
+    nomFichierMutation.textContent =
+        "Aucun fichier";
+
+    statutFichierMutation.textContent =
+        "Formulaire supprimé";
+
+    fermerModale();
+
+    afficherMessageMutation(
+        "Le formulaire a été supprimé du dépôt GitHub.",
+        "succes"
     );
 
 }
@@ -910,41 +1036,36 @@ function initialiserGestionPDFMutation() {
 
     }
 
-
     boutonConsulterMutation.addEventListener(
         "click",
         consulterPDFMutation
     );
-
 
     boutonRemplacerMutation.addEventListener(
         "click",
         remplacerPDFMutation
     );
 
-
     boutonSupprimerMutation.addEventListener(
         "click",
         supprimerPDFMutation
     );
-
 
     fichierMutation.addEventListener(
         "change",
         traiterFichierMutation
     );
 
-
     boutonFermerApercuMutation.addEventListener(
         "click",
         fermerApercuPDFMutation
     );
 
-
     statutFichierMutation.textContent =
-        "Sélectionnez le PDF pour le consulter ou le remplacer localement.";
+        "Formulaire officiel disponible.";
 
 }
+
 
 
 
