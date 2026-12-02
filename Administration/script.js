@@ -6,7 +6,7 @@
 const MODE_DEVELOPPEMENT = true;
 
 const URL_WORKER =
-    "https://admin-rapports-depenses.xavier-37f.workers.dev";
+    "https://admin-generateur-lettres.xavier-37f.workers.dev";
 
 /* ============================================================
    2. MODÈLES DISPONIBLES
