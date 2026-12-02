@@ -12,15 +12,15 @@ const lettre201 = {
         "Direction des ressources humaines",
         "Centre de services scolaire de l’Estuaire",
         "620, rue Jalbert",
-        "Baie-Comeau (Qc)  G5C 0B8 th d"
+        "Baie-Comeau (Qc)  G5C 0B8"
     ],
-    "objet": "OBJET : Avis officiel de démission ht d",
+    "objet": "OBJET : Avis officiel de démission",
     "salutation": "Madame,",
     "paragraphes": [
-        "La présente est pour vous aviser, conformément à la convention collective en vigueur, de ma démission comme enseignant(e) au Centre de services scolaire de l’Estuaire. fhsd",
-        "Veuillez considérer ma démission effective à compter du {{derniereJourneeTravail}}. gfsd gs"
+        "La présente est pour vous aviser, conformément à la convention collective en vigueur, de ma démission comme enseignant(e) au Centre de services scolaire de l’Estuaire.",
+        "Veuillez considérer ma démission effective à compter du {{derniereJourneeTravail}}."
     ],
-    "formulePolitesse": "Je vous remercie à l’avance et vous prie d’agréer, Madame, l’expression de mes sentiments les meilleurs. fsdg sd",
+    "formulePolitesse": "Je vous remercie à l’avance et vous prie d’agréer, Madame, l’expression de mes sentiments les meilleurs.",
     "signature": "{{prenom}} {{nom}}",
     "copieConforme": "Xavier Hainse, SEHCN gres"
 };
