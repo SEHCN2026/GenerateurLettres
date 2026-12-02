@@ -657,6 +657,42 @@ async function convertirPDFEnBase64(fichier) {
 
 }
 
+function convertirTexteEnBase64(texte) {
+
+    const octets = new TextEncoder().encode(texte);
+
+    let binaire = "";
+
+    for (let i = 0; i < octets.length; i++) {
+
+	binaire += String.fromCharCode(octets[i]);
+
+    }
+
+    return btoa(binaire);
+
+}
+
+function genererSourceModele(modele) {
+
+    const numero = String(modele.numero);
+
+    const nomVariable = `lettre${numero}`;
+
+    const objetJSON = JSON.stringify(modele, null, 4);
+
+    return `/* ============================================================
+   MODÈLE DE LETTRE : ${numero}
+============================================================ */
+
+const ${nomVariable} = ${objetJSON};
+
+window.MODELES_LETTRES = window.MODELES_LETTRES || {};
+window.MODELES_LETTRES[${JSON.stringify(numero)}] = ${nomVariable};
+`;
+
+}
+
 
 /* ============================================================
    AFFICHER UN MESSAGE
@@ -2882,12 +2918,12 @@ function validerModele() {
    24. DEMANDER L'ENREGISTREMENT
 ============================================================ */
 
+
 function demanderEnregistrementModele() {
 
     if (!modeleActuel) {
         return;
     }
-
 
     try {
 
@@ -2905,7 +2941,6 @@ function demanderEnregistrementModele() {
 
     }
 
-
     if (!modeleModifie()) {
 
         afficherMessage(
@@ -2918,15 +2953,15 @@ function demanderEnregistrementModele() {
 
     }
 
-
     ouvrirModale(
         "Confirmer l'enregistrement",
-        "Le modèle a été validé. La sauvegarde dans GitHub sera activée lorsque le Worker d'administration sera branché.",
+        "Le modèle a été validé. Confirmez-vous l'enregistrement des modifications directement dans le fichier correspondant sur GitHub ?",
         confirmerEnregistrementLocal,
-        "Confirmer"
+        "Enregistrer dans GitHub"
     );
 
 }
+
 
 
 
@@ -3106,17 +3141,95 @@ function previsualiserVersionsModele() {
    25. CONFIRMER L'ENREGISTREMENT
 ============================================================ */
 
-function confirmerEnregistrementLocal() {
 
-    fermerModale();
+async function confirmerEnregistrementLocal() {
 
-    afficherMessage(
-        messageModele,
-        "Le modèle est valide et les modifications sont prêtes. La sauvegarde GitHub reste à intégrer.",
-        "succes"
-    );
+    try {
+
+        if (!modeleActuel || !cheminModeleActuel) {
+
+            throw new Error(
+                "Aucun modèle n'est actuellement sélectionné."
+            );
+
+        }
+
+        // S'assurer que les champs sont synchronisés.
+
+        synchroniserModele();
+
+        // Vérifier une dernière fois le modèle.
+
+        validerModele();
+
+        const numero = String(modeleActuel.numero);
+
+        // Retirer ../ du chemin pour le Worker.
+
+        const cheminGitHub = cheminModeleActuel.replace(
+            /^(?:\.\.\/)+/,
+            ""
+        );
+
+        // Reconstruire le fichier JavaScript.
+
+        const sourceModele = genererSourceModele(
+            modeleActuel
+        );
+
+        // Convertir le fichier en Base64.
+
+        const contenuBase64 = convertirTexteEnBase64(
+            sourceModele
+        );
+
+        // Envoyer le fichier au Worker.
+
+        await communiquerAvecWorkerPDF("POST", {
+
+            path: cheminGitHub,
+
+            contentBase64: contenuBase64,
+
+            message: `Mise à jour du modèle de lettre ${numero}`
+
+        });
+
+        // Actualiser la copie originale.
+
+        modeleOriginal = copierObjet(modeleActuel);
+
+        modificationsNonEnregistrees = false;
+
+        // Actualiser également la copie conservée en mémoire.
+
+        fichiersDejaCharges.set(
+            cheminModeleActuel,
+            copierObjet(modeleActuel)
+        );
+
+        fermerModale();
+
+        afficherMessage(
+            messageModele,
+            `Le modèle ${numero} a été enregistré avec succès dans GitHub.`,
+            "succes"
+        );
+
+    } catch (erreur) {
+
+        afficherMessage(
+            messageModele,
+            `Impossible d'enregistrer le modèle : ${erreur.message}`,
+            "erreur"
+        );
+
+        throw erreur;
+
+    }
 
 }
+
 
 
 /* ============================================================
