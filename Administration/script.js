@@ -553,70 +553,87 @@ const CHEMIN_PDF_MUTATION =
 
 
 /* ============================================================
-   COMMUNIQUER AVEC LE WORKER
+   COMMUNICATION AVEC LE WORKER — PDF DE MUTATION
 ============================================================ */
 
-async function communiquerAvecWorker(
-    endpoint,
-    methode = "GET",
-    donnees = null
-) {
+const CLE_MOT_DE_PASSE_WORKER = "admin_generateur_lettres_worker";
 
-    const motDePasse = prompt(
-        "Entrez le mot de passe administrateur pour autoriser cette opération."
+function obtenirMotDePasseWorker() {
+
+    let motDePasseWorker = sessionStorage.getItem(
+        CLE_MOT_DE_PASSE_WORKER
     );
 
-    if (motDePasse === null || !motDePasse.trim()) {
+    if (!motDePasseWorker) {
 
-        throw new Error(
-            "Opération annulée : mot de passe non fourni."
+        motDePasseWorker = prompt(
+            "Entre le mot de passe d'administration pour autoriser cette opération :"
+        );
+
+        if (!motDePasseWorker) {
+            throw new Error("Opération annulée.");
+        }
+
+        sessionStorage.setItem(
+            CLE_MOT_DE_PASSE_WORKER,
+            motDePasseWorker
         );
 
     }
 
+    return motDePasseWorker;
+
+}
+
+
+async function communiquerAvecWorkerPDF(methode, donnees = null) {
+
+    const motDePasseWorker = obtenirMotDePasseWorker();
+
     const options = {
-
         method: methode,
-
         headers: {
-            "Authorization": `Bearer ${motDePasse}`,
+            "Authorization": `Bearer ${motDePasseWorker}`,
             "Content-Type": "application/json"
         }
-
     };
 
     if (donnees !== null) {
-
         options.body = JSON.stringify(donnees);
-
     }
 
     const reponse = await fetch(
-        `${URL_WORKER}${endpoint}`,
+        `${URL_WORKER}/api/fichier`,
         options
     );
 
     let resultat;
 
     try {
+	resultat = await reponse.json();
+    } catch (erreur) {
+	throw new Error(
+	    "Le Worker a retourné une réponse invalide."
+	);
 
-        resultat = await reponse.json();
+    }
 
-    } catch {
+    if (reponse.status === 401) {
+
+        sessionStorage.removeItem(
+            CLE_MOT_DE_PASSE_WORKER
+        );
 
         throw new Error(
-            "Le Worker a retourné une réponse invalide."
+            "Mot de passe incorrect ou accès refusé. Réessaie."
         );
 
     }
 
     if (!reponse.ok || !resultat.success) {
-
         throw new Error(
-            resultat.message ||
-            "Impossible de communiquer avec GitHub."
+            resultat.message || "Une erreur est survenue avec le Worker."
         );
-
     }
 
     return resultat;
@@ -624,35 +641,16 @@ async function communiquerAvecWorker(
 }
 
 
-/* ============================================================
-   CONVERTIR UN FICHIER EN BASE64
-============================================================ */
+async function convertirPDFEnBase64(fichier) {
 
-async function convertirFichierEnBase64(fichier) {
-
-    const donnees =
-        await fichier.arrayBuffer();
-
-    const octets =
-        new Uint8Array(donnees);
+    const tableauOctets = new Uint8Array(
+        await fichier.arrayBuffer()
+    );
 
     let binaire = "";
 
-    const tailleBloc = 32768;
-
-    for (
-        let i = 0;
-        i < octets.length;
-        i += tailleBloc
-    ) {
-
-        const bloc = octets.subarray(
-            i,
-            Math.min(i + tailleBloc, octets.length)
-        );
-
-        binaire += String.fromCharCode(...bloc);
-
+    for (let i = 0; i < tableauOctets.length; i++) {
+        binaire += String.fromCharCode(tableauOctets[i]);
     }
 
     return btoa(binaire);
@@ -904,57 +902,35 @@ async function traiterFichierMutation() {
 async function confirmerRemplacementPDFMutation() {
 
     if (!fichierMutationEnAttente) {
-
-        throw new Error(
-            "Aucun nouveau formulaire PDF n'est en attente."
-        );
-
+        throw new Error("Aucun fichier PDF n'a été sélectionné.");
     }
 
     afficherMessageMutation(
-        "Envoi du nouveau formulaire vers GitHub...",
+        "Remplacement du formulaire dans GitHub...",
         ""
     );
 
-    if (fichierMutationEnAttente.size > 11_000_000) {
-
-        throw new Error(
-            "Le fichier est trop volumineux pour être envoyé par cette méthode. Choisissez un PDF de moins de 11 Mo."
-        );
-
-    }
-
-    const contenuBase64 =
-        await convertirFichierEnBase64(
-            fichierMutationEnAttente
-        );
-
-    await communiquerAvecWorker(
-        "/api/fichier",
-        "POST",
-        {
-            path: CHEMIN_PDF_MUTATION,
-            contentBase64: contenuBase64,
-            message: "Remplacement du formulaire officiel de mutation"
-        }
-    );
-
-    afficherApercuPDFMutation(
+    const contenuBase64 = await convertirPDFEnBase64(
         fichierMutationEnAttente
     );
 
-    nomFichierMutation.textContent =
-        NOM_PDF_MUTATION;
-
-    statutFichierMutation.textContent =
-        "Nouveau formulaire enregistré dans GitHub";
+    await communiquerAvecWorkerPDF("POST", {
+        path: CHEMIN_PDF_MUTATION,
+        contentBase64: contenuBase64,
+        message: "Remplacement du formulaire PDF de mutation"
+    });
 
     fichierMutationEnAttente = null;
+
+    if (urlApercuMutation) {
+        URL.revokeObjectURL(urlApercuMutation);
+        urlApercuMutation = null;
+    }
 
     fermerModale();
 
     afficherMessageMutation(
-        "Le formulaire a été remplacé avec succès dans GitHub. Le site sera mis à jour après la publication du changement.",
+        "Le formulaire PDF de mutation a été remplacé avec succès dans GitHub.",
         "succes"
     );
 
@@ -968,10 +944,10 @@ async function confirmerRemplacementPDFMutation() {
 function supprimerPDFMutation() {
 
     ouvrirModale(
-        "Confirmer la suppression du formulaire",
-        "Voulez-vous vraiment supprimer le formulaire officiel de mutation du dépôt GitHub? Cette opération retirera le fichier utilisé par la démarche.",
+        "Supprimer le formulaire PDF",
+        "Voulez-vous vraiment supprimer le formulaire PDF de mutation? Cette action supprimera définitivement le fichier du dépôt GitHub.",
         confirmerSuppressionPDFMutation,
-        "Supprimer définitivement"
+        "Supprimer"
     );
 
 }
@@ -988,14 +964,15 @@ async function confirmerSuppressionPDFMutation() {
         ""
     );
 
-    await communiquerAvecWorker(
-        "/api/fichier",
+    await communiquerAvecWorkerPDF(
         "DELETE",
         {
             path: CHEMIN_PDF_MUTATION,
             message: "Suppression du formulaire officiel de mutation"
         }
     );
+
+    fichierMutationEnAttente = null;
 
     fermerApercuPDFMutation();
 
