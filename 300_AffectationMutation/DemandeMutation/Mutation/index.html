@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Demande de mutation | Générateur de lettres</title>
+
+        <link rel="icon" type="image/png" href="../../../logo.jpg">
+
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+
+    <body>
+
+        <!-- =====================================================
+             EN-TÊTE
+        ====================================================== -->
+
+        <header class="entete">
+
+            <div class="conteneur-entete">
+
+                <a href="../index.html" class="lien-retour">
+                    <span class="fleche-retour">←</span>
+                    Demande de mutation
+                </a>
+
+                <div class="identite-site">
+
+                    <span class="surtitre">
+                        SERVICE AUX MEMBRES · SEHCN
+                    </span>
+
+                    <span class="nom-site">
+                        Générateur de lettres
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTENU PRINCIPAL
+        ====================================================== -->
+
+        <main class="contenu-principal">
+
+            <section class="introduction">
+
+                <span class="etiquette-section">
+                    AFFECTATION-MUTATION
+                </span>
+
+                <h1>Demande de mutation</h1>
+
+                <p>
+                    Préparez votre demande de mutation
+                    en quelques étapes simples.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 PRÉSENTATION DE LA DÉMARCHE
+            ================================================== -->
+
+            <section
+                class="section-presentation"
+                id="sectionPresentation"
+            >
+
+                <div class="carte-presentation">
+
+                    <h2>Avant de commencer</h2>
+
+                    <p>
+                        Quelques renseignements vous seront demandés
+                        afin de préparer votre formulaire de demande
+                        de mutation ou de changement de champ.
+                    </p>
+
+                    <p>
+                        Le formulaire vous guidera dans les différentes
+                        étapes et générera automatiquement le document
+			à transmettre à l'employeur.
+                    </p>
+
+                    <div class="information-preparation">
+
+                        <h3>Préparez les renseignements suivants :</h3>
+
+                        <ul>
+
+                            <li>Votre numéro de matricule</li>
+
+                            <li>Votre établissement et votre champ actuels</li>
+
+			    <li>Vos choix de mutation pour l'année prochaine</li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="actions-presentation">
+
+                        <button
+                            type="button"
+                            class="bouton-principal"
+                            id="boutonCommencer"
+                        >
+                            Commencer ma demande
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FORMULAIRE
+            ================================================== -->
+
+            <section
+                class="section-formulaire"
+                id="sectionFormulaire"
+                hidden
+            >
+
+                <div class="carte-formulaire">
+
+		    <!-- AVIS D'AUTOSAUVEGARDE -->
+
+		    <div class="avis-autosauvegarde" role="status">
+
+			<div class="icone-autosauvegarde" aria-hidden="true">
+			    ✓
+			</div>
+
+			<div class="texte-autosauvegarde">
+
+			    <strong>
+				Votre progression est enregistrée automatiquement.
+			    </strong>
+
+			    <p>
+				Vous pouvez fermer le navigateur et reprendre
+				votre formulaire plus tard, sur le même ordinateur,
+				dans le même navigateur.
+			    </p>
+
+			    <span
+				id="statutAutosauvegarde"
+				aria-live="polite"
+			    >
+				En attente de modifications
+			    </span>
+
+			</div>
+		    </div>
+
+                    <!-- BARRE DE PROGRESSION -->
+
+                    <div class="entete-progression">
+
+                        <div class="informations-progression">
+
+                            <span id="numeroEtape">
+                                ÉTAPE 1
+                            </span>
+
+                            <span id="compteurEtapes">
+                                1 sur 3
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="barre-progression"
+                            role="progressbar"
+                            aria-valuemin="1"
+                            aria-valuemax="3"
+                            aria-valuenow="1"
+                            id="barreProgression"
+                        >
+
+                            <div
+                                class="progression"
+                                id="progression"
+                            ></div>
+
+                        </div>
+
+                        <div
+                            class="liste-progression"
+                            id="listeProgression"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- CONTENU DES ÉTAPES -->
+
+                    <div class="contenu-etapes">
+
+
+                        <!-- =====================================
+                             ÉTAPE 1 — IDENTIFICATION
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeIdentification"
+                            data-etape="identification"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOS INFORMATIONS
+                            </span>
+
+                            <h2>Vos renseignements</h2>
+
+                            <p>
+                                Indiquez vos renseignements personnels ainsi que
+        			votre établissement et votre champ actuels.
+                            </p>
+
+                            <div class="grille-identite">
+
+                                <div class="champ-formulaire champ-prenom">
+                                    <label for="prenom">Prénom</label>
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-nom">
+                                    <label for="nom">Nom</label>
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-matricule">
+                                    <label for="matricule">Matricule</label>
+                                    <input
+                                        type="text"
+                                        id="matricule"
+                                        name="matricule"
+					inputmode="numeric"
+					pattern="[0-9]+"
+                                        autocomplete="off"
+					placeholder="000000"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire">
+                                    <label for="etablissementActuel">Établissement actuel</label>
+
+                                    <select
+                                        id="etablissementActuel"
+                                        name="etablissementActuel"
+                                        required
+                                    >
+
+					<option value="" selected disabled>Sélectionnez votre établissement actuel</option>
+					<option value="006">006 - St-Coeur-de-Marie (Colombier)</option>
+					<option value="008">008 - Notre-Dame-du-Bon-Conseil</option>
+					<option value="011">011 - Richard</option>
+					<option value="015">015 - Ste-Marie</option>
+					<option value="018">018 - St-Joseph (Baie-Trinité)</option>
+					<option value="019">019 - Boisvert</option>
+					<option value="020">020 - Leventoux</option>
+					<option value="026">026 - Trudel</option>
+					<option value="027">027 - Mgr-Bélanger</option>
+					<option value="028">028 - St-Coeur-de-Marie (Baie-Comeau)</option>
+					<option value="035">035 - Bois-du-Nord</option>
+					<option value="036">036 - Dominique-Savio</option>
+					<option value="037">037 - St-Joseph (Tadoussac)</option>
+					<option value="039">039 - Marie-Immaculée</option>
+					<option value="041">041 - Notre-Dame-du-Sacré-Coeur</option>
+					<option value="044">044 - École secondaire Serge-Bouchard</option>
+					<option value="046">046 - Polyvalente des Rivières</option>
+					<option value="051">051 - Pavillon Richelieu</option>
+					<option value="052">052 - FGA (Baie-Comeau)</option>
+					<option value="058">058 - Polyvalente des Baies</option>
+					<option value="059">059 - Polyvalente des Berges</option>
+					<option value="068">068 - St-Luc</option>
+					<option value="075">075 - FGA (Forestville)</option>
+					<option value="078">078 - La Marée</option>
+					<option value="080">080 - Les Dunes</option>
+
+				    </select>
+
+                                </div>
+
+                                <div class="champ-formulaire">
+                                    <label for="champActuel">Champ actuel</label>
+
+                                    <select
+                                        id="champActuel"
+                                        name="champActuel"
+                                        required
+                                    >
+
+					<option value="" selected disabled>Sélectionnez votre champ actuel</option>
+					<option value="1">1 - Adaptation scolaire</option>
+					<option value="2">2 - Préscolaire</option>
+					<option value="3">3 - Primaire</option>
+					<option value="4">4 - Anglais primaire</option>
+					<option value="5">5 - Éducation physique primaire</option>
+					<option value="6">6 - Musique / art dramatique primaire</option>
+					<option value="7">7 - Arts primaire</option>
+					<option value="8">8 - Anglais secondaire</option>
+					<option value="9">9 - Éducation physique secondaire</option>
+					<option value="10">10 - Musique secondaire</option>
+					<option value="11">11 - Arts secondaire</option>
+					<option value="12">12 - Français</option>
+					<option value="13">13 - Maths / sciences</option>
+					<option value="14">14 - CCQ</option>
+					<option value="17">17 - Univers social</option>
+					<option value="19">19 - Autres champs</option>
+					<option value="20">20 - Francisation</option>
+
+				    </select>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 2 — CHOIX DE MUTATION
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeDetails"
+                            data-etape="details"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOS CHOIX DE MUTATION
+                            </span>
+
+                            <h2>Choix de mutation pour l'année prochaine</h2>
+
+                            <p>
+                                Sélectionnez les établissements et les champs ou disciplines
+        			dans lesquels vous souhaitez obtenir une mutation.
+        			Vous pourrez ensuite établir l'ordre de vos priorités.
+                            </p>
+
+
+			    <!-- ÉTABLISSEMENTS SÉLECTIONNÉS -->
+
+			    <div id="listeEtablissements">
+
+				<!-- Ajout dynamique des établissements -->
+
+			    </div>
+
+
+			    <!-- AJOUTER UN ÉTABLISSEMENT -->
+
+  			    <div class="zone-ajout-etablissement">
+
+				<button
+				    type="button"
+				    id="boutonAjouterEtablissement"
+				    class="bouton-secondaire"
+				>
+				    + Ajouter un établissement
+				</button>
+
+			    </div>
+
+
+			    <!-- ORDRE DES PRIORITÉS -->
+
+			    <div id="zonePriorites">
+
+				<h3>Ordre de vos priorités</h3>
+
+				<p>
+				    Vos choix apparaîtront ici dans l'ordre où vous les aurez
+            			    sélectionnés.
+				</p>
+
+				<ol id="listePriorites">
+
+				    <!-- AJOUT DES PRIORITÉS DYNAMIQUEMENT -->
+
+				</ol>
+
+			    </div>
+
+
+			    <!-- EXPLICATIONS -->
+
+		 	    <div class="champ-formulaire champ-explications">
+
+				<h3>Explications, si nécessaire</h3>
+
+				<textarea
+				    id="explications" 
+				    name="explications"
+				    rows="5"
+				    placeholder="Vous pouvez inscrire ici toute information utile à l'étude de votre demande."
+				></textarea>
+
+			    </div>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 3 — VÉRIFICATION
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeVerification"
+                            data-etape="verification"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                DERNIÈRE ÉTAPE
+                            </span>
+
+                            <h2>Vérification de votre demande</h2>
+
+                            <p>
+                                Prenez le temps de vérifier les renseignements inscrits
+        			avant de générer votre formulaire de demande de mutation.
+                            </p>
+
+                            <div 
+				id="resumeDemande"
+				class="resume-demande"
+			    >
+
+			    </div>
+
+
+			<!-- TERMINER LA DEMANDE -->
+
+			<div class="zone-terminer-demande">
+
+			    <button
+				type="button"
+				id="boutonTerminerDemande"
+				class="bouton-terminer-demande"
+			    >
+				Terminer et fermer cette demande
+			    </button>
+
+			</div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- NAVIGATION -->
+
+                    <div class="navigation-formulaire">
+
+                        <button
+                            type="button"
+                            class="bouton-secondaire"
+                            id="boutonPrecedent"
+                            hidden
+                        >
+                            ← Précédent
+                        </button>
+
+                        <button
+                            type="button"
+                            class="bouton-principal"
+                            id="boutonContinuer"
+                            hidden
+                        >
+                            Continuer
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+		    <div class="zone-reinitialisation">
+			<button
+			    type="button"
+			    id="boutonReinitialiser"
+			>
+			    Réinitialiser le formulaire
+			</button>
+		    </div>
+
+                </div>
+
+            </section>
+
+<!-- =========================================
+         MODALES
+    ========================================== -->
+
+	<!-- MODALE DE RÉINITIALISATION -->
+
+	<div id="modaleReinitialisation" class="modale-overlay" hidden>
+
+	    <div
+	    	class="modale"
+	    	role="dialog"
+	    	aria-modal="true"
+		aria-labelledby="titreReinitialisation"
+	    >
+
+	        <div class="modale-icone modale-icone-avertissement" aria-hidden="true">
+		    !
+		</div>
+
+		<div class="modale-contenu">
+		    <h2 id="titreReinitialisation">
+			Réinitialiser le formulaire
+		    </h2>
+
+	 	    <p>
+	 	    	Toutes les informations saisies dans le formulaire seront supprimées.
+		    </p>
+
+		</div>
+
+		<div class="modale-actions">
+
+		    <button
+			type="button"
+			class="bouton-modale bouton-modale-secondaire"
+			id="boutonAnnulerReinitialisation"
+		    >
+			Annuler
+		    </button>
+
+	 	    <button
+			type="button"
+			class="bouton-modale bouton-modale-avertissement"
+			id="boutonConfirmerReinitialisation"
+		    >
+			Réinitialiser
+		    </button>
+
+		</div>
+
+	    </div>
+
+	</div>
+
+	<!-- MODALE DE REPRISE DU BROUILLON -->
+
+	<div id="fenetreBrouillon" class="modale-overlay" hidden>
+
+	<div
+	    class="modale modale-brouillon"
+	    role="dialog"
+	    aria-modal="true"
+	    aria-labelledby="titreBrouillon"
+	>
+
+	    <div class="modale-icone modale-icone-orientation" aria-hidden="true">
+		↻
+	    </div>
+
+	    <div class="modale-contenu">
+
+		<h2 id="titreBrouillon">Un brouillon a été retrouvé.</h2>
+
+		<p>
+		    Une demande précédente a été enregistrée sur cet ordinateur
+		    dans ce navigateur. Souhaitez-vous la reprendre ou commencer
+		    une nouvelle demande?
+		</p>
+
+	    </div>
+
+	    <div class="modale-actions actions-brouillon">
+
+		<button
+		    type="button"
+		    id="boutonNouvelleDemande"
+		    class="bouton-modale bouton-modale-secondaire"
+		>
+		    Nouvelle demande
+		</button>
+
+		<button
+		    type="button"
+		    id="boutonReprendreBrouillon"
+		    class="bouton-modale bouton-modale-principal"
+		>
+		    Reprendre
+		</button>
+
+		</div>
+
+	    </div>
+
+	</div>
+
+	<!-- MODALE DE CONFIRMATION D'UNE NOUVELLE DEMANDE -->
+
+	<div id="fenetreNouvelleDemande" class="modale-overlay" hidden>
+
+    	    <div class="modale">
+
+        	<div class="modale-icone modale-icone-avertissement">
+            	    !
+        	</div>
+
+        	<div class="modale-contenu">
+
+            	    <h2>Nouvelle demande</h2>
+
+            	    <p>
+                	Voulez-vous vraiment commencer une nouvelle demande?
+                	Le brouillon enregistré sera supprimé définitivement.
+            	    </p>
+
+        	</div>
+
+        	<div class="modale-actions">
+
+            	    <button
+                	type="button"
+                	id="boutonAnnulerNouvelleDemande"
+                	class="bouton-modale bouton-modale-secondaire"
+            	    >
+                	Annuler
+            	    </button>
+
+            	    <button
+                	type="button"
+                	id="boutonConfirmerNouvelleDemande"
+                	class="bouton-modale bouton-modale-avertissement"
+            	    >
+                	Nouvelle demande
+            	    </button>
+
+        	</div>
+
+    	    </div>
+
+	</div>
+
+
+	<!-- MODALE DE CONFIRMATION DE FIN DE DEMANDE -->
+
+	<div id="fenetreTerminerDemande" class="modale-overlay" hidden>
+
+	    <div
+		class="modale"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="titreTerminerDemande"
+	    >
+
+		<div class="modale-icone modale-icone-avertissement" aria-hidden="true">
+		    !
+		</div>
+
+		<div class="modale-contenu">
+
+		    <h2 id="titreTerminerDemande">
+			Terminer cette demande?
+		    </h2>
+
+		    <p>
+                	Êtes-vous certain de vouloir terminer cette demande?
+                	Toutes les informations saisies et la signature seront
+                	supprimées. Vous ne pourrez pas récupérer ce brouillon.
+		    </p>
+
+		</div>
+
+		<div class="modale-actions">
+
+		    <button
+			type="button"
+			id="boutonAnnulerTerminerDemande"
+			class="bouton-modale bouton-modale-secondaire"
+		    >
+			Continuer ma demande
+		    </button>
+
+		    <button
+			type="button"
+			id="boutonConfirmerTerminerDemande"
+			class="bouton-modale bouton-modale-avertissement"
+		    >
+			Terminer ma demande
+		    </button>
+
+		</div>
+
+	    </div>
+	
+	</div>			
+
+        </main>
+
+
+        <!-- =====================================================
+             PIED DE PAGE
+        ====================================================== -->
+
+        <footer class="pied-page">
+
+            © SEHCN 2026 – Générateur de lettres
+
+        </footer>
+	<!-- LOGO POUR LE PDF -->
+	<img
+    	    src="https://sehcn.com/wp-content/uploads/sites/61/2026/11/logo.png"
+    	    id="logoPDF"
+    	    alt=""
+    	    crossorigin="anonymous"
+    	    style="display: none;"
+	>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script src="../../../dates.js"></script>
+	<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+	<script src="generateurPDFMutation.js"></script>
+	<script src="script.js"></script>
+	<script src="reinitialisation.js"></script>
+	<script src="autosauvegarde.js"></script>
+
+
+    </body>
+
+</html>

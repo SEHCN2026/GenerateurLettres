@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Renouvellement du congé sans solde | Générateur de lettres</title>
+
+        <link rel="icon" type="image/png" href="../../../logo.jpg">
+
+        <link rel="stylesheet" href="style.css">
+
+	<!-- FLATPICKR -->
+	<link
+    	    rel="stylesheet"
+    	    href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+	>
+
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+
+    </head>
+
+    <body>
+
+        <!-- =====================================================
+             EN-TÊTE
+        ====================================================== -->
+
+        <header class="entete">
+
+            <div class="conteneur-entete">
+
+                <a href="../index.html" class="lien-retour">
+                    <span class="fleche-retour">←</span>
+                    Congé sans solde
+                </a>
+
+                <div class="identite-site">
+
+                    <span class="surtitre">
+                        SERVICE AUX MEMBRES · SEHCN
+                    </span>
+
+                    <span class="nom-site">
+                        Générateur de lettres
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTENU PRINCIPAL
+        ====================================================== -->
+
+        <main class="contenu-principal">
+
+            <section class="introduction">
+
+                <span class="etiquette-section">
+                    CONGÉ SANS SOLDE
+                </span>
+
+                <h1>Renouvellement d'un congé sans solde</h1>
+
+                <p>
+                    Préparez votre lettre de demande de renouvellement
+                    du congé sans solde en quelques étapes simples.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 PRÉSENTATION DE LA DÉMARCHE
+            ================================================== -->
+
+            <section
+                class="section-presentation"
+                id="sectionPresentation"
+            >
+
+                <div class="carte-presentation">
+
+                    <h2>Avant de commencer</h2>
+
+                    <p>
+                        Quelques renseignements vous seront demandés
+                        afin de préparer la lettre de demande de renouvellement
+			de congé sans solde.
+                    </p>
+
+                    <p>
+                        Le formulaire vous guidera dans les différentes
+                        étapes et générera automatiquement le modèle
+                        de lettre à transmettre à l'employeur.
+                    </p>
+
+                    <div class="information-preparation">
+
+                        <h3>Préparez les renseignements suivants :</h3>
+
+                        <ul>
+
+                            <li>Vos coordonnées personnelles</li>
+
+                            <li>L'année scolaire visée par la demande de renouvellement</li>
+
+			    <li>Les motifs pour votre demande de renouvellement</li>
+
+			    <li>Vos choix concernant les régimes d'assurance collective</li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="actions-presentation">
+
+                        <button
+                            type="button"
+                            class="bouton-principal"
+                            id="boutonCommencer"
+                        >
+                            Commencer ma demande
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FORMULAIRE
+            ================================================== -->
+
+            <section
+                class="section-formulaire"
+                id="sectionFormulaire"
+                hidden
+            >
+
+                <div class="carte-formulaire">
+
+		    <!-- AVIS D'AUTOSAUVEGARDE -->
+
+		    <div class="avis-autosauvegarde" role="status">
+
+			<div class="icone-autosauvegarde" aria-hidden="true">
+			    ✓
+			</div>
+
+			<div class="texte-autosauvegarde">
+
+			    <strong>
+				Votre progression est enregistrée automatiquement.
+			    </strong>
+
+			    <p>
+				Vous pouvez fermer le navigateur et reprendre
+				votre formulaire plus tard, sur le même ordinateur,
+				dans le même navigateur.
+			    </p>
+
+			    <span
+				id="statutAutosauvegarde"
+				aria-live="polite"
+			    >
+				En attente de modifications
+			    </span>
+
+			</div>
+		    </div>
+
+                    <!-- BARRE DE PROGRESSION -->
+
+                    <div class="entete-progression">
+
+                        <div class="informations-progression">
+
+                            <span id="numeroEtape">
+                                ÉTAPE 1
+                            </span>
+
+                            <span id="compteurEtapes">
+                                1 sur 3
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="barre-progression"
+                            role="progressbar"
+                            aria-valuemin="1"
+                            aria-valuemax="3"
+                            aria-valuenow="1"
+                            id="barreProgression"
+                        >
+
+                            <div
+                                class="progression"
+                                id="progression"
+                            ></div>
+
+                        </div>
+
+                        <div
+                            class="liste-progression"
+                            id="listeProgression"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- CONTENU DES ÉTAPES -->
+
+                    <div class="contenu-etapes">
+
+
+                        <!-- =====================================
+                             ÉTAPE 1 — COORDONNÉES
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeCoordonnees"
+                            data-etape="coordonnees"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOS COORDONNÉES
+                            </span>
+
+                            <h2>Quelles sont vos coordonnées</h2>
+
+                            <p>
+                                Vérifiez les renseignements ci-dessous. Ils seront utilisés pour préparer votre ou vos lettres.
+                            </p>
+
+
+			    <div class="option-recuperation-coordonnees">
+				<label for="recupererCoordonnees">
+				    <input
+					type="checkbox"
+					id="recupererCoordonnees"
+					disabled
+				    >
+
+				    <span>
+					Récupérer les données déjà saisies dans un autre formulaire
+				    </span>
+				</label>
+
+				<p>
+        			    Si vous avez déjà rempli un autre formulaire de la catégorie
+        			    Congé sans solde, vous pouvez récupérer vos coordonnées.
+				</p>
+
+			    </div>
+
+                            <div id="champsCoordonnees" class="grille-identite">
+
+                                <div class="champ-formulaire champ-prenom">
+                                    <label for="prenom">Prénom</label>
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-nom">
+                                    <label for="nom">Nom</label>
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-matricule">
+                                    <label for="matricule">Matricule</label>
+                                    <input
+                                        type="text"
+                                        id="matricule"
+                                        name="matricule"
+					inputmode="numeric"
+					pattern="[0-9]+"
+                                        autocomplete="off"
+					placeholder="000000"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-adresse">
+                                    <label for="adresse">No civique et rue</label>
+                                    <input
+                                        type="text"
+                                        id="adresse"
+                                        name="adresse"
+                                        autocomplete="address-line1"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-ville">
+                                    <label for="ville">Ville</label>
+                                    <input
+                                        type="text"
+                                        id="ville"
+                                        name="ville"
+                                        autocomplete="address-level2"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-code-postal">
+                                    <label for="codePostal">Code postal</label>
+                                    <input
+                                        type="text"
+                                        id="codePostal"
+                                        name="codePostal"
+                                        autocomplete="postal-code"
+					maxlength="7"
+					placeholder="A1A 1A1"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 2 — RENOUVELLEMENT
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeDetails"
+                            data-etape="details"
+                            hidden
+                        >
+
+                           <span class="etiquette-etape">
+                                VOTRE RENOUVELLEMENT DE CONGÉ SANS SOLDE
+                            </span>
+
+                            <h2>Votre renouvellement de congé sans solde</h2>
+
+			    <div class="champ-formulaire">
+
+				<label>Année scolaire du congé</label>
+
+				<div class="groupe-annee-scolaire">
+
+				    <span>20</span>
+
+				    <input
+					type="text"
+					id="anneeDebut"
+					name="anneeDebut"
+					inputmode="numeric"
+					maxlength="2"
+					pattern="[0-9]{2}"
+					placeholder="XX"
+					required
+				    >
+
+				    <span>– 20</span>
+
+				    <input
+					type="text"
+					id="anneeFin"
+					name="anneeFin"
+					inputmode="numeric"
+					maxlength="2"
+					pattern="[0-9]{2}"
+					placeholder="XX"
+					required
+				    >
+
+				</div>
+
+			    </div>
+
+			    <div class="champ-formulaire">
+				<label for="motifsRenouvellement">
+				    Pour quel(s) motif(s) souhaitez-vous demander un renouvellement de congé sans solde?
+				</label>
+
+				<textarea
+				    id="motifsRenouvellement"
+				    name="motifsRenouvellement"
+				    rows="5"
+				    required
+				></textarea>
+
+			    </div>
+
+			    <div class="champ-formulaire">
+
+                                <label for="regimesAssurance">
+                                    Que souhaitez-vous faire concernant vos régimes d'assurance?
+                                </label>
+
+                                <select id="regimesAssurance" name="regimesAssurance" required>
+                                    <option value="" disabled selected>Choisir une réponse</option>
+                                    <option value="continuer">Continuer les protections applicables</option>
+                                    <option value="cesser">Cesser les protections applicables</option>
+                                </select>
+
+			    </div>
+
+			</section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 3 — VÉRIFICATION
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeVerification"
+                            data-etape="verification"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                DERNIÈRE ÉTAPE
+                            </span>
+
+                            <h2>Vérification de votre demande</h2>
+
+                            <p>
+                                Vérifiez attentivement les renseignements fournis
+                                avant de préparer votre lettre.
+                            </p>
+
+                            <div id="resumeDemande"></div>
+
+                            <div id="lettresApplicables"></div>
+
+			<!-- TERMINER LA DEMANDE -->
+
+			<div class="zone-terminer-demande">
+
+			    <button
+				type="button"
+				id="boutonTerminerDemande"
+				class="bouton-terminer-demande"
+			    >
+				Terminer et fermer cette demande
+			    </button>
+
+			</div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- NAVIGATION -->
+
+                    <div class="navigation-formulaire">
+
+                        <button
+                            type="button"
+                            class="bouton-secondaire"
+                            id="boutonPrecedent"
+                            hidden
+                        >
+                            ← Précédent
+                        </button>
+
+                        <button
+                            type="button"
+                            class="bouton-principal"
+                            id="boutonContinuer"
+                            hidden
+                        >
+                            Continuer
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+		    <div class="zone-reinitialisation">
+			<button
+			    type="button"
+			    id="boutonReinitialiser"
+			>
+			    Réinitialiser le formulaire
+			</button>
+		    </div>
+
+                </div>
+
+            </section>
+
+<!-- =========================================
+         MODALES
+    ========================================== -->
+
+	<!-- MODALE DE RÉINITIALISATION -->
+
+	<div id="modaleReinitialisation" class="modale-overlay" hidden>
+
+	    <div
+	    	class="modale"
+	    	role="dialog"
+	    	aria-modal="true"
+		aria-labelledby="titreReinitialisation"
+	    >
+
+	        <div class="modale-icone modale-icone-avertissement" aria-hidden="true">
+		    !
+		</div>
+
+		<div class="modale-contenu">
+		    <h2 id="titreReinitialisation">
+			Réinitialiser le formulaire
+		    </h2>
+
+	 	    <p>
+	 	    	Toutes les informations saisies dans le formulaire seront supprimées.
+		    </p>
+
+		</div>
+
+		<div class="modale-actions">
+
+		    <button
+			type="button"
+			class="bouton-modale bouton-modale-secondaire"
+			id="boutonAnnulerReinitialisation"
+		    >
+			Annuler
+		    </button>
+
+	 	    <button
+			type="button"
+			class="bouton-modale bouton-modale-avertissement"
+			id="boutonConfirmerReinitialisation"
+		    >
+			Réinitialiser
+		    </button>
+
+		</div>
+
+	    </div>
+
+	</div>
+
+	<!-- MODALE DE REPRISE DU BROUILLON -->
+
+	<div id="fenetreBrouillon" class="modale-overlay" hidden>
+
+	<div
+	    class="modale modale-brouillon"
+	    role="dialog"
+	    aria-modal="true"
+	    aria-labelledby="titreBrouillon"
+	>
+
+	    <div class="modale-icone modale-icone-orientation" aria-hidden="true">
+		↻
+	    </div>
+
+	    <div class="modale-contenu">
+
+		<h2 id="titreBrouillon">Un brouillon a été retrouvé.</h2>
+
+		<p>
+		    Une demande précédente a été enregistrée sur cet ordinateur
+		    dans ce navigateur. Souhaitez-vous la reprendre ou commencer
+		    une nouvelle demande?
+		</p>
+
+	    </div>
+
+	    <div class="modale-actions actions-brouillon">
+
+		<button
+		    type="button"
+		    id="boutonNouvelleDemande"
+		    class="bouton-modale bouton-modale-secondaire"
+		>
+		    Nouvelle demande
+		</button>
+
+		<button
+		    type="button"
+		    id="boutonReprendreBrouillon"
+		    class="bouton-modale bouton-modale-principal"
+		>
+		    Reprendre
+		</button>
+
+		</div>
+
+	    </div>
+
+	</div>
+
+	<!-- MODALE DE CONFIRMATION D'UNE NOUVELLE DEMANDE -->
+
+	<div id="fenetreNouvelleDemande" class="modale-overlay" hidden>
+
+    	    <div class="modale">
+
+        	<div class="modale-icone modale-icone-avertissement">
+            	    !
+        	</div>
+
+        	<div class="modale-contenu">
+
+            	    <h2>Nouvelle demande</h2>
+
+            	    <p>
+                	Voulez-vous vraiment commencer une nouvelle demande?
+                	Le brouillon enregistré sera supprimé définitivement.
+            	    </p>
+
+        	</div>
+
+        	<div class="modale-actions">
+
+            	    <button
+                	type="button"
+                	id="boutonAnnulerNouvelleDemande"
+                	class="bouton-modale bouton-modale-secondaire"
+            	    >
+                	Annuler
+            	    </button>
+
+            	    <button
+                	type="button"
+                	id="boutonConfirmerNouvelleDemande"
+                	class="bouton-modale bouton-modale-avertissement"
+            	    >
+                	Nouvelle demande
+            	    </button>
+
+        	</div>
+
+    	    </div>
+
+	</div>
+
+
+	<!-- MODALE DE CONFIRMATION DE FIN DE DEMANDE -->
+
+	<div id="fenetreTerminerDemande" class="modale-overlay" hidden>
+
+	    <div
+		class="modale"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="titreTerminerDemande"
+	    >
+
+		<div class="modale-icone modale-icone-avertissement" aria-hidden="true">
+		    !
+		</div>
+
+		<div class="modale-contenu">
+
+		    <h2 id="titreTerminerDemande">
+			Terminer cette demande?
+		    </h2>
+
+		    <p>
+                	Êtes-vous certain de vouloir terminer cette demande?
+                	Toutes les informations saisies et la signature seront
+                	supprimées. Vous ne pourrez pas récupérer ce brouillon.
+		    </p>
+
+		</div>
+
+		<div class="modale-actions">
+
+		    <button
+			type="button"
+			id="boutonAnnulerTerminerDemande"
+			class="bouton-modale bouton-modale-secondaire"
+		    >
+			Continuer ma demande
+		    </button>
+
+		    <button
+			type="button"
+			id="boutonConfirmerTerminerDemande"
+			class="bouton-modale bouton-modale-avertissement"
+		    >
+			Terminer ma demande
+		    </button>
+
+		</div>
+
+	    </div>
+	
+	</div>			
+
+        </main>
+
+
+        <!-- =====================================================
+             PIED DE PAGE
+        ====================================================== -->
+
+        <footer class="pied-page">
+
+            © SEHCN 2026 – Générateur de lettres
+
+        </footer>
+	<!-- LOGO POUR LE PDF -->
+	<img
+    	    src="https://sehcn.com/wp-content/uploads/sites/61/2026/11/logo.png"
+    	    id="logoPDF"
+    	    alt=""
+    	    crossorigin="anonymous"
+    	    style="display: none;"
+	>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script src="../../../dates.js"></script>
+	<script src="502.js"></script>
+	<script src="../../../generateurPDF.js"></script>
+	<script src="script.js"></script>
+	<script src="reinitialisation.js"></script>
+	<script src="autosauvegarde.js"></script>
+	<script src="../../coordonnees-partagees.js"></script>
+
+
+    </body>
+
+</html>

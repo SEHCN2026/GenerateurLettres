@@ -1,0 +1,1864 @@
+/* ============================================================
+   1. PARAMÈTRES GÉNÉRAUX
+============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef1f5;
+    color: #354352;
+}
+
+
+/* ============================================================
+   2. EN-TÊTE
+============================================================ */
+
+.entete {
+    background: #24364b;
+    color: white;
+    padding: 22px 30px;
+}
+
+.conteneur-entete {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.lien-retour {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #dce5ee;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.lien-retour:hover {
+    color: white;
+}
+
+.fleche-retour {
+    font-size: 20px;
+}
+
+.identite-site {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.surtitre {
+    color: #b9c7d5;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.nom-site {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   3. CONTENU PRINCIPAL ET INTRODUCTION
+============================================================ */
+
+.contenu-principal {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 55px 30px 70px;
+}
+
+.introduction {
+    margin-bottom: 40px;
+}
+
+.etiquette-section {
+    display: block;
+    margin-bottom: 12px;
+    color: #66809a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.introduction h1 {
+    margin: 0 0 14px;
+    color: #24364b;
+    font-size: 34px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.introduction p {
+    max-width: 720px;
+    margin: 0;
+    color: #667482;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   4. CARTE DE PRÉSENTATION
+============================================================ */
+
+.section-presentation {
+    max-width: 850px;
+}
+
+.carte-presentation {
+    padding: 35px 38px;
+    background: white;
+    border: 1px solid #dce2e8;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(36, 54, 75, 0.035);
+}
+
+.carte-presentation h2 {
+    margin: 0 0 18px;
+    color: #24364b;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.carte-presentation p {
+    margin: 0 0 15px;
+    color: #667482;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   5. INFORMATIONS À PRÉPARER
+============================================================ */
+
+.information-preparation {
+    margin-top: 27px;
+    padding: 22px 25px;
+    background: #f3f6f9;
+    border: 1px solid #e1e7ed;
+    border-radius: 9px;
+}
+
+.information-preparation h3 {
+    margin: 0 0 15px;
+    color: #354b60;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.information-preparation ul {
+    margin: 0;
+    padding-left: 21px;
+}
+
+.information-preparation li {
+    margin-bottom: 5px;
+    padding-left: 4px;
+    color: #657586;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.information-preparation li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   6. BOUTONS GÉNÉRAUX
+============================================================ */
+
+.actions-presentation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.bouton-principal,
+.bouton-secondaire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 19px;
+    gap: 8px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.bouton-principal {
+    background: #315b87;
+    border: 1px solid #315b87;
+    color: white;
+}
+
+.bouton-principal:hover {
+    background: #25496f;
+    border-color: #25496f;
+    transform: translateY(-1px);
+}
+
+.bouton-principal span {
+    font-size: 18px;
+}
+
+.bouton-secondaire {
+    background: #ffffff;
+    border: 1px solid #cbd4de;
+    color: #43576b;
+}
+
+.bouton-secondaire:hover {
+    background: #f3f6f9;
+    border-color: #aab8c6;
+}
+
+
+/* ============================================================
+   7. RÉINITIALISATION
+============================================================ */
+
+.zone-reinitialisation {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+#boutonReinitialiser {
+    padding: 6px 10px;
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#boutonReinitialiser:hover {
+    color: #c0392b;
+}
+
+
+/* ============================================================
+   8. FORMULAIRE — CONTENEUR
+============================================================ */
+
+.section-formulaire {
+    max-width: 850px;
+    margin-top: 35px;
+}
+
+.section-formulaire[hidden] {
+    display: none;
+}
+
+.carte-formulaire {
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(36, 54, 75, 0.05);
+}
+
+
+/* ============================================================
+   9. BARRE DE PROGRESSION
+============================================================ */
+
+.entete-progression {
+    margin-bottom: 32px;
+    padding-bottom: 27px;
+    border-bottom: 1px solid #e5e9ee;
+}
+
+.informations-progression {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+#numeroEtape {
+    color: #315b87;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+#compteurEtapes {
+    color: #7b8997;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.barre-progression {
+    height: 7px;
+    overflow: hidden;
+    background: #e8edf2;
+    border-radius: 20px;
+}
+
+.progression {
+    width: 16.6667%;
+    height: 100%;
+    background: #315b87;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.liste-progression {
+    display: none;
+}
+
+
+/* ============================================================
+   10. CONTENU DES ÉTAPES
+============================================================ */
+
+.etape-formulaire[hidden] {
+    display: none;
+}
+
+.etape-formulaire {
+    min-height: 260px;
+}
+
+.etiquette-etape {
+    display: block;
+    margin-bottom: 12px;
+    color: #66809a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.etape-formulaire h2 {
+    margin: 0 0 12px;
+    color: #24364b;
+    font-size: 23px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.etape-formulaire p {
+    margin: 0 0 27px;
+    color: #647386;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   11. GROUPES DE CHOIX ET CASES À COCHER
+============================================================ */
+
+.groupe-choix {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.groupe-choix legend {
+    margin-bottom: 12px;
+    color: #354352;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.option-choix {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 15px 17px;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 8px;
+    color: #354352;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.option-choix:hover {
+    background: #f8fafc;
+    border-color: #9aafc3;
+}
+
+.option-choix:has(input:checked) {
+    background: #f0f5fa;
+    border-color: #315b87;
+}
+
+.option-choix input {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #315b87;
+    cursor: pointer;
+}
+
+.option-choix span {
+    flex: 1;
+}
+
+.option-recuperation-coordonnees {
+    margin: 20px 0 25px;
+    padding: 16px 18px;
+    background-color: #f2f7fa;
+    border: 1px solid #cdb9e3;
+    border-radius: 8px;
+}
+
+.option-recuperation-coordonnees label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #354352;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.option-recuperation-coordonnees input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #315b87;
+    cursor: pointer;
+}
+
+.option-recuperation-coordonnees input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+}
+
+.option-recuperation-coordonnees p {
+    margin: 8px 0 0 27px;
+    color: #687780;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   12. COORDONNÉES ET CHAMPS DU FORMULAIRE
+============================================================ */
+
+.grille-coordonnees {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+}
+
+.grille-identite {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 22px 18px;
+}
+
+.champ-prenom,
+.champ-nom {
+    grid-column: span 4;
+}
+
+.champ-matricule {
+    grid-column: span 2;
+}
+
+.champ-adresse {
+    grid-column: span 5;
+}
+
+.champ-ville {
+    grid-column: span 3;
+}
+
+.champ-code-postal {
+    grid-column: span 2;
+}
+
+.champ-formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.champ-pleine-largeur {
+    grid-column: 1 / -1;
+}
+
+.champ-formulaire label {
+    color: #354352;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.champ-formulaire input,
+.champ-formulaire select,
+.champ-formulaire textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    background: #fff;
+    border: 1px solid #cbd4de;
+    border-radius: 7px;
+    color: #354352;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.champ-formulaire input:focus,
+.champ-formulaire select:focus,
+.champ-formulaire textarea:focus {
+    outline: none;
+    border-color: #315b87;
+    box-shadow: 0 0 0 3px rgba(49, 91, 135, 0.12);
+}
+
+#champsCoordonnees,
+#champsDetails,
+#resumeDemande,
+#lettresApplicables {
+    width: 100%;
+}
+
+/* Instruction sur le pourcentage de travail */
+
+.champ-formulaire h3 + p {
+    margin: 8px 0 12px;
+    padding: 11px 14px;
+    background: #f2f6fa;
+    border-left: 3px solid #527da5;
+    border-radius: 0 6px 6px 0;
+    color: #40566b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Indication sur la génération des années scolaires */
+
+.champ-formulaire > input[type="number"] + p {
+    margin: 6px 0 24px;
+    color: #78848c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   13. DÉTAILS ET OPTIONS
+============================================================ */
+
+.bloc-details {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e9ee;
+}
+
+.bloc-details[hidden],
+#datesReportEstival[hidden] {
+    display: none;
+}
+
+.bloc-details h3 {
+    margin: 0 0 18px;
+    color: #354b60;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+#champsDetails > .grille-coordonnees:first-child {
+    margin-bottom: 5px;
+}
+
+
+/* ============================================================
+   14. FICHES DE CHOIX D'ÉTABLISSEMENT
+============================================================ */
+
+#listeEtablissements {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bloc-choix {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+}
+
+.bloc-choix.ouvert {
+    border-color: #9aafc3;
+    box-shadow: 0 2px 8px rgba(36, 54, 75, 0.05);
+}
+
+.entete-choix {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+}
+
+.bouton-entete-choix {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.informations-entete-choix {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.titre-choix {
+    color: #24364b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.resume-choix {
+    color: #647386;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.bouton-entete-choix:hover .titre-choix {
+    color: #315b87;
+}
+
+.contenu-choix {
+    padding: 20px;
+    border-top: 1px solid #e5e9ee;
+}
+
+.contenu-choix[hidden] {
+    display: none;
+}
+
+.contenu-choix .zone-champs-choix {
+    margin-top: 22px;
+}
+
+
+/* ============================================================
+   15. BOUTONS DE GESTION DES ÉTABLISSEMENTS
+============================================================ */
+
+.boutons-deplacement {
+    display: flex;
+    gap: 6px;
+}
+
+.bouton-deplacement,
+.bouton-supprimer {
+    width: 34px;
+    height: 34px;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bouton-deplacement {
+    border: 1px solid #ccc;
+    color: #354352;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.bouton-deplacement:hover {
+    background: #f0f0f0;
+}
+
+.bouton-supprimer {
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bouton-supprimer:hover {
+    background: #dc3545;
+    color: white;
+}
+
+
+/* ============================================================
+   16. SÉLECTION DES CHAMPS ET DISCIPLINES
+============================================================ */
+
+.zone-champs-choix {
+    margin-top: 20px;
+    padding: 18px;
+    background: #fafbfc;
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+}
+
+.zone-champs-choix legend {
+    padding: 0 8px;
+    color: #243447;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.liste-champs-choix {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.case-champ-choix {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        border-color 0.15s;
+}
+
+.case-champ-choix:hover {
+    background: #f3f7fa;
+    border-color: #8ba8c0;
+}
+
+.case-champ-choix input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #3975a5;
+    cursor: pointer;
+}
+
+.case-champ-choix label {
+    flex: 1;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.case-champ-choix:has(input:checked) {
+    background: #edf4fa;
+    border-color: #3975a5;
+}
+
+.case-champ-choix:has(input:checked) label {
+    color: #244f70;
+    font-weight: 600;
+}
+
+.message-champs-indisponibles {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 13px;
+    font-style: italic;
+}
+
+
+/* ============================================================
+   17. ORDRE DES CHAMPS SÉLECTIONNÉS
+============================================================ */
+
+.zone-ordre-champs {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e9ee;
+}
+
+.zone-ordre-champs h4 {
+    margin: 0 0 12px;
+    color: #354b60;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.liste-champs-selectionnes {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ligne-champ-selectionne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #e1e7ed;
+    border-radius: 7px;
+    color: #354352;
+    font-size: 13px;
+    cursor: grab;
+    transition: background 0.15s, opacity 0.15s;
+}
+
+.ligne-champ-selectionne:active {
+    cursor: grabbing;
+}
+
+.ligne-champ-selectionne.champ-en-deplacement {
+    opacity: 0.35;
+}
+
+.ligne-champ-selectionne.glisser-sur {
+    background: #edf4ff;
+    border-top: 2px solid #3b82f6;
+}
+
+.poignee-glisser-champ {
+    padding: 0 8px;
+    color: #8995a3;
+    font-size: 20px;
+    cursor: grab;
+    user-select: none;
+}
+
+.libelle-champ-selectionne {
+    flex: 1;
+}
+
+.message-ordre-vide {
+    margin: 0;
+    color: #78848c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   18. BOUTONS DE DÉPLACEMENT DES CHAMPS
+============================================================ */
+
+.boutons-deplacement-champ {
+    display: flex;
+    flex-shrink: 0;
+    gap: 5px;
+}
+
+.bouton-deplacement-champ {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border: 1px solid #d5dce3;
+    border-radius: 6px;
+    color: #475569;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.bouton-deplacement-champ:hover:not(:disabled) {
+    background: #edf3f8;
+    border-color: #8ba8c0;
+}
+
+.bouton-deplacement-champ:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+
+
+/* ============================================================
+   19. RÉCAPITULATIF GLOBAL DES PRIORITÉS
+============================================================ */
+
+#zonePriorites {
+    margin-top: 30px;
+    padding: 24px;
+    background: #f2f6fa;
+    border: 1px solid #cbd9e5;
+    border-radius: 10px;
+}
+
+#zonePriorites h3 {
+    margin: 0 0 8px;
+    color: #294967;
+    font-size: 18px;
+}
+
+#zonePriorites > p {
+    margin: 0 0 20px;
+    color: #647386;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#listePriorites {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Chaque établissement */
+
+.element-recapitulatif-priorite {
+    margin: 0;
+    padding: 15px 17px;
+    background: #ffffff;
+    border: 1px solid #d5e0e9;
+    border-left: 4px solid #527da5;
+    border-radius: 7px;
+}
+
+/* Nom de l'établissement */
+
+.element-recapitulatif-priorite > strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #294967;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Liste des champs */
+
+.liste-recapitulatif-champs {
+    margin-top: 6px;
+    padding-left: 25px;
+    list-style: none;
+}
+
+.liste-recapitulatif-champs li {
+    margin-bottom: 5px;
+    color: #526477;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.liste-recapitulatif-champs li:last-child {
+    margin-bottom: 0;
+}
+
+/* Message lorsqu'aucun champ n'est sélectionné */
+
+.element-recapitulatif-priorite p {
+    margin: 5px 0;
+    color: #8995a3;
+    font-size: 13px;
+}
+
+/* Ancienne classe de numérotation, conservée si utilisée par le script */
+
+.numero-priorite-champ {
+    min-width: 24px;
+    color: #354352;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+
+/* ============================================================
+   20. AJOUT D'UN ÉTABLISSEMENT ET EXPLICATIONS
+============================================================ */
+
+.zone-ajout-etablissement {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 24px;
+    margin-bottom: 30px;
+}
+
+.champ-explications {
+    margin-top: 40px;
+}
+
+.champ-explications h3 {
+    margin: 0 0 12px;
+    color: #354352;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   21. NAVIGATION DU FORMULAIRE
+============================================================ */
+
+.navigation-formulaire {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e9ee;
+}
+
+#boutonPrecedent {
+    margin-right: auto;
+}
+
+.navigation-formulaire button[hidden] {
+    display: none;
+}
+
+
+
+/* ============================================================
+   22. ÉTAPE DE VÉRIFICATION ET RÉSUMÉ
+============================================================ */
+
+#resumeDemande,
+#lettresApplicables {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Blocs principaux du récapitulatif */
+
+.bloc-resume {
+    overflow: hidden;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #cbd6e1;
+    border-radius: 10px;
+    box-shadow: 0 2px 7px rgba(36, 54, 75, 0.04);
+}
+
+/* Titres des blocs */
+
+.bloc-resume h3 {
+    margin: 0;
+    padding: 15px 20px;
+    background: #edf3f8;
+    border-bottom: 1px solid #d5e0e9;
+    color: #294967;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+/* Contenu des blocs */
+
+.bloc-resume dl {
+    margin: 0;
+    padding: 10px 20px;
+}
+
+/* Lignes du tableau */
+
+.ligne-resume {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5ebf0;
+}
+
+.ligne-resume:last-child {
+    border-bottom: none;
+}
+
+/* Libellés */
+
+.ligne-resume dt {
+    margin: 0;
+    padding-left: 0;
+    color: #647386;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Valeurs */
+
+.ligne-resume dd {
+    margin: 0;
+    color: #354352;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.ligne-resume dd sup {
+    font-size: 0.65em;
+}
+
+/* Liste des champs dans les choix de mutation */
+
+.ligne-resume dd ol {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.ligne-resume dd ol li {
+    padding-left: 4px;
+    color: #354352;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.ligne-resume dd ol li::marker {
+    color: #315b87;
+    font-weight: 700;
+}
+
+/* LIBELLÉS DES CHOIX DE MUTATION */
+
+.element-recapitulatif-priorite > strong {
+    display: block;
+    margin: 0 0 8px 0;
+}
+
+/* ESPACEMENT DES LIBELLÉS DES CHOIX DE MUTATION */
+
+.ligne-resume-choix dt {
+    padding-left: 4px;
+}
+
+.ligne-resume-choix dd {
+    padding-right: 4px;
+}
+
+
+/* ============================================================
+   23. SIGNATURE
+============================================================ */
+
+.bloc-signature {
+    margin-top: 30px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 9px;
+}
+
+.bloc-signature h3 {
+    margin: 0 0 10px;
+    color: #354b60;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.bloc-signature p {
+    margin: 0 0 18px;
+    color: #647386;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.zone-signature {
+    display: block;
+    width: 100%;
+    height: 180px;
+    background: #ffffff;
+    border: 1px dashed #aebbc9;
+    border-radius: 7px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.actions-signature {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.bouton-signature {
+    padding: 10px 16px;
+    background: #ffffff;
+    border: 1px solid #cbd4de;
+    border-radius: 7px;
+    color: #354352;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.bouton-signature:hover {
+    background: #f2f5f8;
+    border-color: #aebbc9;
+}
+
+.note-signature {
+    margin-top: 14px !important;
+    margin-bottom: 0 !important;
+    font-size: 12px !important;
+}
+
+
+/* ============================================================
+   24. LETTRES À PRÉPARER
+============================================================ */
+
+#lettresApplicables .introduction-lettres {
+    margin: -5px 0 20px;
+    color: #647386;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.liste-lettres {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ligne-lettre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 17px;
+    background: #f8fafc;
+    border: 1px solid #e1e7ed;
+    border-radius: 8px;
+}
+
+.informations-lettre {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.informations-lettre strong {
+    color: #354b60;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.informations-lettre span {
+    color: #647386;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bouton-generer-pdf {
+    flex-shrink: 0;
+    margin-top: 24px;
+    padding: 10px 15px;
+    background: #315b87;
+    border: 1px solid #315b87;
+    border-radius: 7px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.bouton-generer-pdf:hover:not(:disabled) {
+    background: #25496f;
+    border-color: #25496f;
+}
+
+.bouton-generer-pdf:disabled {
+    background: #e8edf2;
+    border-color: #d5dde5;
+    color: #8492a0;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   25. MODALE DE VALIDATION
+============================================================ */
+
+.modale-validation {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(24, 38, 53, 0.55);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modale-validation[hidden] {
+    display: none;
+}
+
+.contenu-modale-validation {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(20, 35, 50, 0.2);
+    animation: apparitionModale 0.2s ease;
+}
+
+.contenu-modale-validation h2 {
+    margin: 0 0 12px;
+    color: #24364b;
+    font-size: 21px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.contenu-modale-validation p {
+    margin: 0;
+    color: #647386;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.actions-modale-validation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.bouton-modale-validation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 11px 20px;
+    background: #315b87;
+    border: 1px solid #315b87;
+    border-radius: 7px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bouton-modale-validation:hover {
+    background: #25496f;
+    border-color: #25496f;
+}
+
+
+/* ============================================================
+   26. MODALES — AUTOSAUVEGARDE ET CONFIRMATIONS
+============================================================ */
+
+.modale-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(24, 38, 53, 0.55);
+}
+
+.modale-overlay[hidden] {
+    display: none;
+}
+
+.modale {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dce2e8;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(20, 35, 50, 0.2);
+    animation: apparitionModale 0.2s ease;
+}
+
+.modale-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 20px;
+    background: #e8f0f7;
+    border-radius: 50%;
+    color: #315b87;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.modale-icone-avertissement {
+    background: #fff1e6;
+    color: #c0392b;
+}
+
+.modale-icone-succes {
+    background: #e3f2e8;
+    color: #286744;
+}
+
+.modale-icone-orientation {
+    background: #e8f0f7;
+    color: #315b87;
+}
+
+.modale-contenu h2 {
+    margin: 0 0 12px;
+    color: #24364b;
+    font-size: 21px;
+    font-weight: 650;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.modale-contenu p {
+    margin: 0;
+    color: #647386;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.modale-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.bouton-modale {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bouton-modale-secondaire {
+    background: #ffffff;
+    border-color: #cbd4de;
+    color: #43576b;
+}
+
+.bouton-modale-secondaire:hover {
+    background: #f3f6f9;
+    border-color: #aab8c6;
+}
+
+.bouton-modale-principal {
+    background: #315b87;
+    border-color: #315b87;
+    color: #ffffff;
+}
+
+.bouton-modale-principal:hover {
+    background: #25496f;
+    border-color: #25496f;
+}
+
+.bouton-modale-avertissement {
+    background: #c0392b;
+    border-color: #c0392b;
+    color: #ffffff;
+}
+
+.bouton-modale-avertissement:hover {
+    background: #a93226;
+    border-color: #a93226;
+}
+
+.modale-brouillon {
+    max-width: 480px;
+}
+
+.actions-brouillon {
+    justify-content: space-between;
+}
+
+
+/* ============================================================
+   27. AVIS — SAUVEGARDE AUTOMATIQUE
+============================================================ */
+
+.avis-autosauvegarde {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    background: #f2f7fa;
+    border: 1px solid #cbd9e3;
+    border-left: 4px solid #527b96;
+    border-radius: 8px;
+    color: #354352;
+}
+
+.icone-autosauvegarde {
+    display: flex;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #dcebe3;
+    border-radius: 50%;
+    color: #286744;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.texte-autosauvegarde {
+    flex: 1;
+    min-width: 0;
+}
+
+.texte-autosauvegarde strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.texte-autosauvegarde p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#statutAutosauvegarde {
+    display: block;
+    color: #687780;
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   28. TERMINER LA DEMANDE
+============================================================ */
+
+.zone-terminer-demande {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e9ee;
+}
+
+.bouton-terminer-demande {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 19px;
+    background: #ffffff;
+    border: 1px solid #c0392b;
+    border-radius: 7px;
+    color: #c0392b;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.bouton-terminer-demande:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   29. PIED DE PAGE
+============================================================ */
+
+.pied-page {
+    padding: 25px 20px;
+    border-top: 1px solid #dce2e8;
+    color: #8793a0;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ============================================================
+   30. ANIMATIONS
+============================================================ */
+
+@keyframes apparitionModale {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   31. ADAPTATION RESPONSIVE
+============================================================ */
+
+/* Écrans de 700 px et moins */
+
+@media (max-width: 700px) {
+
+    .entete {
+        padding: 18px 20px;
+    }
+
+    .conteneur-entete {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 18px;
+    }
+
+    .identite-site {
+        align-items: flex-start;
+    }
+
+    .contenu-principal {
+        padding: 40px 20px 55px;
+    }
+
+    .introduction h1 {
+        font-size: 28px;
+    }
+
+    .carte-presentation {
+        padding: 25px 21px;
+    }
+
+    .carte-formulaire {
+        padding: 25px 20px;
+    }
+
+    .actions-presentation {
+        justify-content: stretch;
+    }
+
+    .actions-presentation .bouton-principal {
+        width: 100%;
+    }
+
+    .etape-formulaire h2 {
+        font-size: 21px;
+    }
+
+    .navigation-formulaire {
+        gap: 10px;
+    }
+
+    .navigation-formulaire button {
+        flex: 1;
+    }
+
+    .grille-identite {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grille-identite .champ-prenom,
+    .grille-identite .champ-nom,
+    .grille-identite .champ-matricule,
+    .grille-identite .champ-adresse,
+    .grille-identite .champ-ville,
+    .grille-identite .champ-code-postal {
+        grid-column: span 2;
+    }
+}
+
+
+/* Écrans de 600 px et moins */
+
+@media (max-width: 600px) {
+
+    .bloc-resume,
+    .bloc-signature {
+        padding: 18px;
+    }
+
+    .ligne-resume {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .actions-signature {
+        flex-direction: column;
+    }
+
+    .bouton-signature {
+        width: 100%;
+    }
+
+    .ligne-lettre {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .bouton-generer-pdf {
+        width: 100%;
+    }
+
+    .zone-terminer-demande {
+        justify-content: stretch;
+    }
+
+    .bouton-terminer-demande {
+        width: 100%;
+    }
+
+    #zonePriorites {
+        padding: 16px;
+    }
+
+    .zone-champs-choix {
+        padding: 13px;
+    }
+
+    .liste-champs-choix {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .entete-choix {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .contenu-choix {
+        padding: 15px;
+    }
+
+    .boutons-deplacement {
+        gap: 4px;
+    }
+
+    .bouton-deplacement,
+    .bouton-supprimer {
+        width: 31px;
+        height: 31px;
+    }
+
+    .boutons-deplacement-champ {
+        gap: 4px;
+    }
+
+    .bouton-deplacement-champ {
+        width: 28px;
+        height: 28px;
+    }
+
+    .ligne-priorite-champ > span {
+        font-size: 13px;
+    }
+
+    /* Élément utilisé dans certaines variantes du formulaire */
+
+    .ligne-annee-retraite {
+        padding: 17px;
+    }
+
+    .ligne-annee-retraite input {
+        max-width: 100%;
+    }
+}
+
+
+/* Écrans de 500 px et moins */
+
+@media (max-width: 500px) {
+
+    .contenu-modale-validation {
+        padding: 25px 22px;
+    }
+
+    .contenu-modale-validation h2 {
+        font-size: 19px;
+    }
+
+    .modale {
+        padding: 25px 22px;
+    }
+
+    .modale-actions {
+        flex-direction: column-reverse;
+    }
+
+    .bouton-modale {
+        width: 100%;
+    }
+}

@@ -1,0 +1,291 @@
+/* ============================================================
+   PARAMÈTRES GÉNÉRAUX
+============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef1f5;
+    color: #354352;
+}
+
+
+/* ============================================================
+   EN-TÊTE
+============================================================ */
+
+.entete {
+    background: #24364b;
+    color: white;
+    padding: 22px 30px;
+}
+
+.conteneur-entete {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.lien-retour {
+    color: #dce5ee;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: color 0.2s ease;
+}
+
+.lien-retour:hover {
+    color: white;
+}
+
+.fleche-retour {
+    font-size: 20px;
+}
+
+.identite-site {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.surtitre {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #b9c7d5;
+}
+
+.nom-site {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+}
+
+
+/* ============================================================
+   CONTENU PRINCIPAL
+============================================================ */
+
+.contenu-principal {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 55px 30px 70px;
+}
+
+
+/* ============================================================
+   INTRODUCTION
+============================================================ */
+
+.introduction {
+    margin-bottom: 45px;
+}
+
+.etiquette-section {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #66809a;
+    margin-bottom: 12px;
+}
+
+.introduction h1 {
+    font-size: 32px;
+    font-weight: 650;
+    color: #24364b;
+    margin: 0 0 14px;
+    line-height: 1.3;
+    max-width: 850px;
+}
+
+.introduction p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #667482;
+    max-width: 720px;
+    margin: 0;
+}
+
+
+/* ============================================================
+   SECTION DES MODÈLES
+============================================================ */
+
+.section-modeles {
+    margin-top: 20px;
+}
+
+.entete-section {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.entete-section h2 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #24364b;
+    margin: 0;
+}
+
+.nombre-modeles {
+    font-size: 13px;
+    color: #718091;
+    white-space: nowrap;
+    padding-bottom: 3px;
+}
+
+
+/* ============================================================
+   LISTE DES MODÈLES
+============================================================ */
+
+.liste-modeles {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.carte-modele {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: white;
+    border: 1px solid #dce2e8;
+    border-radius: 11px;
+    padding: 23px 25px;
+    text-decoration: none;
+    color: inherit;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.carte-modele:hover {
+    border-color: #9aafc4;
+    box-shadow: 0 5px 16px rgba(36, 54, 75, 0.07);
+    transform: translateY(-2px);
+}
+
+.numero-modele {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2f7;
+    color: #42617f;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.contenu-modele {
+    flex: 1;
+}
+
+.contenu-modele h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #2d4054;
+    margin: 0 0 6px;
+}
+
+.contenu-modele p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #748190;
+    margin: 0;
+}
+
+.fleche-modele {
+    font-size: 23px;
+    color: #8296aa;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.carte-modele:hover .fleche-modele {
+    color: #315b87;
+    transform: translateX(4px);
+}
+
+
+/* ============================================================
+   PIED DE PAGE
+============================================================ */
+
+.pied-page {
+    text-align: center;
+    padding: 25px 20px;
+    color: #8793a0;
+    font-size: 12px;
+    border-top: 1px solid #dce2e8;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 700px) {
+
+    .entete {
+        padding: 18px 20px;
+    }
+
+    .conteneur-entete {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+        gap: 18px;
+    }
+
+    .identite-site {
+        align-items: flex-start;
+    }
+
+    .contenu-principal {
+        padding: 40px 20px 55px;
+    }
+
+    .introduction h1 {
+        font-size: 26px;
+	line-height: 1.3;
+    }
+
+    .entete-section {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .carte-modele {
+        gap: 14px;
+        padding: 19px 16px;
+    }
+
+    .contenu-modele h3 {
+        font-size: 15px;
+    }
+
+    .contenu-modele p {
+        font-size: 13px;
+    }
+
+
+}

@@ -1,0 +1,282 @@
+Structure du dossier pour le volume Windows 
+Le num‚ro de s‚rie du volume est 4CF7-EF42
+C:.
+|   arborescence.txt
+|   dates.js
+|   generateurPDF.js
+|   index.html
+|   logo.jpg
+|   logo.png
+|   recherche.js
+|   style.css
+|   
++---000_DroitsParentaux
+|   |   coordonnees-partagees.js
+|   |   index.html
+|   |   style.css
+|   |   
+|   +---CongeParental
+|   |   |   index.html
+|   |   |   style.css
+|   |   |   
+|   |   +---Prolongations
+|   |   |   |   autosauvegarde.js
+|   |   |   |   index.html
+|   |   |   |   reinitialisation.js
+|   |   |   |   script.js
+|   |   |   |   style.css
+|   |   |   |   
+|   |   |   \---Lettres
+|   |   |           011.js
+|   |   |           012.js
+|   |   |           013.js
+|   |   |           015-A.js
+|   |   |           015.js
+|   |   |           018.js
+|   |   |           
+|   |   \---RetourTravail
+|   |           019.js
+|   |           020.js
+|   |           autosauvegarde.js
+|   |           index.html
+|   |           reinitialisation.js
+|   |           script.js
+|   |           style.css
+|   |           
+|   \---GrossesseMaternite
+|       |   index.html
+|       |   style.css
+|       |   
+|       +---CongeMaladie
+|       |       022.js
+|       |       autosauvegarde.js
+|       |       generateurPDF.js
+|       |       index.html
+|       |       reinitialisation.js
+|       |       script.js
+|       |       style.css
+|       |       
+|       +---CongeMaternite
+|       |   |   autosauvegarde.js
+|       |   |   index.html
+|       |   |   reinitialisation.js
+|       |   |   script.js
+|       |   |   style.css
+|       |   |   
+|       |   +---Lettres
+|       |   |       001-A.js
+|       |   |       001-B.js
+|       |   |       002.js
+|       |   |       004.js
+|       |   |       005-A.js
+|       |   |       005-B.js
+|       |   |       006-A.js
+|       |   |       006-B.js
+|       |   |       007.js
+|       |   |       008.js
+|       |   |       
+|       |   \---Polices
+|       |           Aptos-Bold-Italic.ttf
+|       |           Aptos-Bold.ttf
+|       |           Aptos-Italic.ttf
+|       |           Aptos.ttf
+|       |           
+|       +---FractionnementConge
+|       |       016.js
+|       |       autosauvegarde.js
+|       |       generateurPDF.js
+|       |       index.html
+|       |       reinitialisation.js
+|       |       script.js
+|       |       style.css
+|       |       
+|       +---MaintienDroits
+|       |       021.js
+|       |       autosauvegarde.js
+|       |       generateurPDF.js
+|       |       index.html
+|       |       reinitialisation.js
+|       |       script.js
+|       |       style.css
+|       |       
+|       \---ModificationRREGOP
+|               104.js
+|               autosauvegarde.js
+|               index.html
+|               reinitialisation.js
+|               script.js
+|               style.css
+|               
++---100_Retraite
+|   |   coordonnees-partagees.js
+|   |   index.html
+|   |   style.css
+|   |   
+|   +---DemandeRetraite
+|   |   |   index.html
+|   |   |   style.css
+|   |   |   
+|   |   \---DemissionRetraite
+|   |           103.js
+|   |           autosauvegarde.js
+|   |           index.html
+|   |           reinitialisation.js
+|   |           script.js
+|   |           style.css
+|   |           
+|   \---RetraiteProgressive
+|       |   index.html
+|       |   style.css
+|       |   
+|       +---DemandeRP
+|       |   |   autosauvegarde.js
+|       |   |   index.html
+|       |   |   reinitialisation.js
+|       |   |   script.js
+|       |   |   style.css
+|       |   |   
+|       |   \---Lettres
+|       |           101.js
+|       |           102.js
+|       |           109.js
+|       |           
+|       \---ModificationRP
+|           |   autosauvegarde.js
+|           |   index.html
+|           |   reinitialisation.js
+|           |   script.js
+|           |   style.css
+|           |   
+|           \---Lettres
+|                   105.js
+|                   106.js
+|                   107.js
+|                   108.js
+|                   110.js
+|                   111.js
+|                   
++---200_Demission
+|   |   index.html
+|   |   style.css
+|   |   
+|   \---Demission
+|       |   index.html
+|       |   style.css
+|       |   
+|       \---Demission
+|               201.js
+|               autosauvegarde.js
+|               index.html
+|               reinitialisation.js
+|               script.js
+|               style.css
+|               
++---300_AffectationMutation
+|   |   coordonnees-partagees.js
+|   |   index.html
+|   |   style.css
+|   |   
+|   +---DemandeMutation
+|   |   |   index.html
+|   |   |   style.css
+|   |   |   
+|   |   \---Mutation
+|   |           autosauvegarde.js
+|   |           generateurPDFMutation.js
+|   |           index.html
+|   |           Mutation volontaire 2026-2027.pdf
+|   |           reinitialisation.js
+|   |           script.js
+|   |           style.css
+|   |           
+|   \---InscriptionChamp
+|       |   index.html
+|       |   style.css
+|       |   
+|       \---Inscription
+|               302.js
+|               autosauvegarde.js
+|               index.html
+|               reinitialisation.js
+|               script.js
+|               style.css
+|               
++---400_TraitementDiffere
+|   |   coordonnees-partagees.js
+|   |   index.html
+|   |   style.css
+|   |   
+|   \---CongeTraitementDiffere
+|       |   index.html
+|       |   style.css
+|       |   
+|       +---Annulation
+|       |       402.js
+|       |       autosauvegarde.js
+|       |       index.html
+|       |       reinitialisation.js
+|       |       script.js
+|       |       style.css
+|       |       
+|       \---Demande
+|               401.js
+|               autosauvegarde.js
+|               index.html
+|               reinitialisation.js
+|               script.js
+|               style.css
+|               
++---500_SansSolde
+|   |   coordonnees-partagees.js
+|   |   index.html
+|   |   style.css
+|   |   
+|   \---CongeSansSolde
+|       |   index.html
+|       |   style.css
+|       |   
+|       +---Annulation
+|       |       510.js
+|       |       autosauvegarde.js
+|       |       index.html
+|       |       reinitialisation.js
+|       |       script.js
+|       |       style.css
+|       |       
+|       +---AvisRetour
+|       |       504.js
+|       |       autosauvegarde.js
+|       |       index.html
+|       |       reinitialisation.js
+|       |       script.js
+|       |       style.css
+|       |       
+|       +---Demande
+|       |   |   autosauvegarde.js
+|       |   |   index.html
+|       |   |   reinitialisation.js
+|       |   |   script.js
+|       |   |   style.css
+|       |   |   
+|       |   \---Lettres
+|       |           501.js
+|       |           503.js
+|       |           505.js
+|       |           506.js
+|       |           507.js
+|       |           508.js
+|       |           509.js
+|       |           
+|       \---Renouvellement
+|               502.js
+|               autosauvegarde.js
+|               index.html
+|               reinitialisation.js
+|               script.js
+|               style.css
+|               
+\---Administration
+        index.html
+        script.js
+        style.css
+        

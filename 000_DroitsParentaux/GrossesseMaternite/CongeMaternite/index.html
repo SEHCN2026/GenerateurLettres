@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Demande de congé | Générateur de lettres</title>
+
+        <link rel="icon" type="image/png" href="../../../logo.jpg">
+
+        <link rel="stylesheet" href="style.css">
+
+	<!-- FLATPICKR -->
+	<link
+    	    rel="stylesheet"
+    	    href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+	>
+
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+
+    </head>
+
+    <body>
+
+        <!-- =====================================================
+             EN-TÊTE
+        ====================================================== -->
+
+        <header class="entete">
+
+            <div class="conteneur-entete">
+
+                <a href="../index.html" class="lien-retour">
+                    <span class="fleche-retour">←</span>
+                    Grossesse, maternité, paternité et adoption
+                </a>
+
+                <div class="identite-site">
+
+                    <span class="surtitre">
+                        SERVICE AUX MEMBRES · SEHCN
+                    </span>
+
+                    <span class="nom-site">
+                        Générateur de lettres
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTENU PRINCIPAL
+        ====================================================== -->
+
+        <main class="contenu-principal">
+
+            <section class="introduction">
+
+                <span class="etiquette-section">
+                    DROITS PARENTAUX
+                </span>
+
+                <h1>Demande de congé</h1>
+
+                <p>
+                    Préparez votre demande de congé
+                    en quelques étapes simples.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 PRÉSENTATION DE LA DÉMARCHE
+            ================================================== -->
+
+            <section
+                class="section-presentation"
+                id="sectionPresentation"
+            >
+
+                <div class="carte-presentation">
+
+                    <h2>Avant de commencer</h2>
+
+                    <p>
+                        Quelques renseignements vous seront demandés
+                        afin de préparer une ou plusieurs lettres
+                        correspondant à votre situation.
+                    </p>
+
+                    <p>
+                        Le formulaire vous guidera dans les différentes
+                        étapes et déterminera automatiquement les modèles
+                        de lettres applicables à votre situation.
+                    </p>
+
+                    <div class="information-preparation">
+
+                        <h3>Préparez les renseignements suivants :</h3>
+
+                        <ul>
+
+                            <li>Vos coordonnées personnelles</li>
+
+                            <li>Les renseignements concernant votre emploi</li>
+
+                            <li>Les dates liées à votre congé</li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="actions-presentation">
+
+                        <button
+                            type="button"
+                            class="bouton-principal"
+                            id="boutonCommencer"
+                        >
+                            Commencer ma demande
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FORMULAIRE
+            ================================================== -->
+
+            <section
+                class="section-formulaire"
+                id="sectionFormulaire"
+                hidden
+            >
+
+                <div class="carte-formulaire">
+
+		    <!-- AVIS D'AUTOSAUVEGARDE -->
+
+		    <div class="avis-autosauvegarde" role="status">
+
+			<div class="icone-autosauvegarde" aria-hidden="true">
+			    ✓
+			</div>
+
+			<div class="texte-autosauvegarde">
+
+			    <strong>
+				Votre progression est enregistrée automatiquement.
+			    </strong>
+
+			    <p>
+				Vous pouvez fermer le navigateur et reprendre
+				votre formulaire plus tard, sur le même ordinateur,
+				dans le même navigateur.
+			    </p>
+
+			    <span
+				id="statutAutosauvegarde"
+				aria-live="polite"
+			    >
+				En attente de modifications
+			    </span>
+
+			</div>
+		    </div>
+
+                    <!-- BARRE DE PROGRESSION -->
+
+                    <div class="entete-progression">
+
+                        <div class="informations-progression">
+
+                            <span id="numeroEtape">
+                                ÉTAPE 1
+                            </span>
+
+                            <span id="compteurEtapes">
+                                1 sur 6
+                            </span>
+
+                        </div>
+
+                        <div
+                            class="barre-progression"
+                            role="progressbar"
+                            aria-valuemin="1"
+                            aria-valuemax="6"
+                            aria-valuenow="1"
+                            id="barreProgression"
+                        >
+
+                            <div
+                                class="progression"
+                                id="progression"
+                            ></div>
+
+                        </div>
+
+                        <div
+                            class="liste-progression"
+                            id="listeProgression"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- CONTENU DES ÉTAPES -->
+
+                    <div class="contenu-etapes">
+
+                        <!-- =====================================
+                             ÉTAPE 1 — TYPE DE CONGÉ
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeTypeConge"
+                            data-etape="typeConge"
+                        >
+
+                            <span class="etiquette-etape">
+                                VOTRE DEMANDE
+                            </span>
+
+                            <h2>Quel type de congé souhaitez-vous demander?</h2>
+
+                            <p>
+                                Sélectionnez le type de congé qui correspond à votre situation.
+                            </p>
+
+                            <fieldset class="groupe-choix">
+
+                                <legend>Type de congé</legend>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="typeConge"
+                                        value="maternite"
+                                    >
+                                    <span>Congé de maternité</span>
+                                </label>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="typeConge"
+                                        value="paternite"
+                                    >
+                                    <span>Congé de paternité</span>
+                                </label>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="typeConge"
+                                        value="adoption"
+                                    >
+                                    <span>Congé d'adoption</span>
+                                </label>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 2 — ADMISSIBILITÉ AU RQAP
+                             MATERNITÉ SEULEMENT
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeAdmissibilite"
+                            data-etape="admissibilite"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOTRE SITUATION
+                            </span>
+
+                            <h2>Votre admissibilité au RQAP</h2>
+
+                            <p>
+                                Êtes-vous admissible aux prestations du RQAP?
+                                <br><br>La grande majorité des enseignantes sont admissibles au RQAP.
+                                Pour ne pas l'être, il faudrait avoir fait moins de 2 000 $ de revenu dans les 52 dernières semaines.
+                            </p>
+
+                            <fieldset class="groupe-choix">
+
+                                <legend>Admissibilité au RQAP</legend>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="admissibiliteRQAP"
+                                        value="oui"
+                                    >
+                                    <span>Oui</span>
+                                </label>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="admissibiliteRQAP"
+                                        value="non"
+                                    >
+                                    <span>Non</span>
+                                </label>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 3 — SITUATION D'EMPLOI
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeEmploi"
+                            data-etape="emploi"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOTRE EMPLOI
+                            </span>
+
+                            <h2>Votre situation d'emploi</h2>
+
+                            <p>
+                                Quelle est votre situation d'emploi?
+                            </p>
+
+                            <fieldset class="groupe-choix">
+
+                                <legend>Situation d'emploi</legend>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="situationEmploi"
+                                        value="avecContrat"
+                                    >
+                                    <span>J'ai un contrat (E1, E2 ou E3)</span>
+                                </label>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="situationEmploi"
+                                        value="sansContrat"
+                                    >
+                                    <span>Je n'ai pas de contrat de travail (suppléance occasionnelle ou +10 jours)</span>
+                                </label>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE — ADOPTION DE L'ENFANT DU CONJOINT
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeAdoptionConjoint"
+                            data-etape="adoptionConjoint"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOTRE SITUATION
+                            </span>
+
+                            <h2>Votre situation d'adoption</h2>
+
+                            <p>
+                                Adoptez-vous l'enfant de votre conjoint ou de votre conjointe?
+                            </p>
+
+                            <fieldset class="groupe-choix">
+
+                                <legend>Adoption de l'enfant du conjoint</legend>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="adoptionConjoint"
+                                        value="oui"
+                                    >
+                                    <span>Oui</span>
+                                </label>
+
+                                <label class="option-choix">
+                                    <input
+                                        type="radio"
+                                        name="adoptionConjoint"
+                                        value="non"
+                                    >
+                                    <span>Non</span>
+                                </label>
+
+                            </fieldset>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 4 — COORDONNÉES
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeCoordonnees"
+                            data-etape="coordonnees"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOS RENSEIGNEMENTS
+                            </span>
+
+                            <h2>Vos coordonnées</h2>
+
+                            <p>
+                                Les champs nécessaires à la préparation de vos lettres seront présentés ici.
+                            </p>
+
+			    <div class="option-recuperation-coordonnees">
+				<label for="recupererCoordonnees">
+				    <input
+					type="checkbox"
+					id="recupererCoordonnees"
+					disabled
+				    >
+
+				    <span>
+					Récupérer les données déjà saisies dans un autre formulaire
+				    </span>
+				</label>
+
+				<p>
+        			    Si vous avez déjà rempli un autre formulaire de la catégorie
+        			    Droits parentaux, vous pouvez récupérer vos coordonnées.
+				</p>
+
+			    </div>
+
+                            <div id="champsCoordonnees" class="grille-identite">
+
+                                <div class="champ-formulaire champ-prenom">
+                                    <label for="prenom">Prénom</label>
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-nom">
+                                    <label for="nom">Nom</label>
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        autocomplete="off"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-matricule">
+                                    <label for="matricule">Matricule</label>
+                                    <input
+                                        type="text"
+                                        id="matricule"
+                                        name="matricule"
+					inputmode="numeric"
+					pattern="[0-9]+"
+                                        autocomplete="off"
+					placeholder="000000"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-adresse">
+                                    <label for="adresse">No civique et rue</label>
+                                    <input
+                                        type="text"
+                                        id="adresse"
+                                        name="adresse"
+                                        autocomplete="address-line1"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-ville">
+                                    <label for="ville">Ville</label>
+                                    <input
+                                        type="text"
+                                        id="ville"
+                                        name="ville"
+                                        autocomplete="address-level2"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="champ-formulaire champ-code-postal">
+                                    <label for="codePostal">Code postal</label>
+                                    <input
+                                        type="text"
+                                        id="codePostal"
+                                        name="codePostal"
+                                        autocomplete="postal-code"
+					maxlength="7"
+					placeholder="A1A 1A1"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 5 — DÉTAILS DU CONGÉ
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeDetails"
+                            data-etape="details"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                VOTRE CONGÉ
+                            </span>
+
+                            <h2>Les détails de votre congé</h2>
+
+                            <p>
+                                Les questions propres à votre situation seront présentées ici.
+                            </p>
+
+                            <div class="bloc-details" id="blocDateEvenement" hidden>
+
+				<h3>Naissance ou adoption </h3>
+
+			    <div class="grille-coordonnees">
+
+				<div class="champ-formulaire">
+				    <label for="dateEvenement" id="labelDateEvenement">
+					Date de naissance ou d'adoption
+				    </label>
+				    <input type="date" id="dateEvenement" name="dateEvenement">
+
+				</div>
+
+			    </div>
+
+			    </div>
+
+			    <div class="bloc-details" id="blocCongeCinqJours" hidden>
+
+				<h3>Congé de cinq jours</h3>
+
+				<div class="grille-coordonnees bloc-dates-cinq-jours">
+
+				    <div class="champ-formulaire">
+					<label for="dateDebutCinqJours">Date de début</label>
+					<input type="date" id="dateDebutCinqJours" name="dateDebutCinqJours">
+				    </div>
+
+				    <div class="champ-formulaire">
+					<label for="dateFinCinqJours">Date de fin</label>
+					<input type="date" id="dateFinCinqJours" name="dateFinCinqJours">
+				    </div>
+
+				</div>
+
+				<div class="champ-formulaire question-estivale" id="blocEvenementEstival">
+
+				    <label for="evenementEstival">
+					La naissance ou l'adoption est-elle prévue durant la période estivale?
+				    </label>
+
+				    <select id="evenementEstival" name="evenementEstival">
+					<option value="" disabled selected>Choisir une réponse</option>
+					<option value="oui">Oui</option>
+					<option value="non">Non</option>
+				    </select>
+
+				</div>
+
+				<div class="grille-coordonnees" id="datesReportEvenement" hidden>
+
+				    <div class="champ-formulaire">
+					<label for="dateDebutReportEvenement">Date de début du report</label>
+					<input type="date" id="dateDebutReportEvenement" name="dateDebutReportEvenement">
+				    </div>
+
+				    <div class="champ-formulaire">
+					<label for="dateFinReportEvenement">Date de fin du report</label>
+					<input type="date" id="dateFinReportEvenement" name="dateFinReportEvenement">
+				    </div>
+
+				</div>
+
+			    </div>
+
+                <!-- CONGÉ SANS TRAITEMENT EN VUE DE L'ADOPTION – LETTRE 008 -->
+
+                <div
+                    class="bloc-details"
+                    id="blocQuestionCongeEnVueAdoption"
+                    hidden
+                >
+
+                    <h3>Congé sans traitement en vue de l'adoption</h3>
+
+                    <div class="champ-formulaire">
+
+                        <label for="congeEnVueAdoption">
+                            Demandez-vous un congé sans traitement en vue de l'adoption, avant de demander des prestations d'adoption?
+                        </label>
+
+                        <select
+                            id="congeEnVueAdoption"
+                            name="congeEnVueAdoption"
+                        >
+                            <option value="" disabled selected>Choisir une réponse</option>
+                            <option value="oui">Oui</option>
+                            <option value="non">Non</option>
+                        </select>
+
+                    </div>
+
+                    <div
+                        class="grille-coordonnees"
+                        id="blocDatesCongeEnVueAdoption"
+                        hidden
+                    >
+
+                        <div class="champ-formulaire">
+
+                            <label for="dateDebutCongeEnVueAdoption">
+                                Date de début du congé
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dateDebutCongeEnVueAdoption"
+                                name="dateDebutCongeEnVueAdoption"
+                            >
+
+                        </div>
+
+                        <div class="champ-formulaire">
+
+                            <label for="dateFinCongeEnVueAdoption">
+                                Date de fin du congé
+                            </label>
+
+                            <input
+                                type="date"
+                                id="dateFinCongeEnVueAdoption"
+                                name="dateFinCongeEnVueAdoption"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                                <!-- DATES DU CONGÉ -->
+
+                            <div class="bloc-details" id="blocCongePrincipal">
+
+				<h3 id="titreCongePrincipal">Période du congé</h3>
+
+				<div class="grille-coordonnees">
+
+                                    <div class="champ-formulaire">
+                                    	<label for="dateDebutConge">Date de début</label>
+                                    	<input
+                                            type="date"
+                                            id="dateDebutConge"
+                                            name="dateDebutConge"
+                                    	>
+                                    </div>
+
+                                    <div class="champ-formulaire">
+                                        <label for="dateFinConge">Date de fin</label>
+                                        <input
+                                            type="date"
+                                            id="dateFinConge"
+                                            name="dateFinConge"
+                                        >
+                                    </div>
+
+                                </div>
+
+			    </div>
+
+
+                            <!-- REPORT ESTIVAL -->
+
+                            <div class="bloc-details" id="blocReportEstival" hidden>
+
+                                <h3>Report estival du congé principal</h3>
+
+                                <div class="champ-formulaire">
+
+                                    <label for="reportEstival">
+                                        Votre congé chevauche-t-il la période estivale?
+                                    </label>
+
+                                    <select id="reportEstival" name="reportEstival">
+                                        <option value="" disabled selected>Choisir une réponse</option>
+                                        <option value="oui">Oui</option>
+                                        <option value="non">Non</option>
+                                    </select>
+
+                                </div>
+
+                                <div
+                                    class="grille-coordonnees"
+                                    id="datesReportEstival"
+                                    hidden
+                                >
+
+                                    <div class="champ-formulaire">
+                                        <label for="dateDebutReport">Date de début du report</label>
+                                        <input type="date" id="dateDebutReport" name="dateDebutReport">
+                                    </div>
+
+                                    <div class="champ-formulaire">
+                                        <label for="dateFinReport">Date de fin du report</label>
+                                        <input type="date" id="dateFinReport" name="dateFinReport">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- INDEMNITÉ DE 12 SEMAINES -->
+
+                            <div class="bloc-details" id="blocIndemnite" hidden>
+
+                                <h3>Indemnité de 12 semaines</h3>
+
+                                <div class="grille-coordonnees">
+
+                                    <div class="champ-formulaire">
+                                        <label for="dateDebutIndemnite">
+                                            Date de début de l'indemnité
+                                        </label>
+                                        <input type="date" id="dateDebutIndemnite" name="dateDebutIndemnite">
+                                    </div>
+
+                                    <div class="champ-formulaire">
+                                        <label for="dateFinIndemnite">
+                                            Date de fin de l'indemnité
+                                        </label>
+                                        <input type="date" id="dateFinIndemnite" name="dateFinIndemnite">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- RÉGIMES D'ASSURANCE -->
+
+                            <div class="bloc-details" id="blocAssurances" hidden>
+
+                                <h3>Régimes d'assurance</h3>
+
+                                <div class="champ-formulaire">
+
+                                    <label for="regimesAssurance">
+                                        Que souhaitez-vous faire concernant vos régimes d'assurance?
+                                    </label>
+
+                                    <select id="regimesAssurance" name="regimesAssurance">
+                                        <option value="" disabled selected>Choisir une réponse</option>
+                                        <option value="continuer">Continuer les protections applicables</option>
+                                        <option value="cesser">Cesser les protections applicables</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- RÉGIME DU RQAP -->
+
+                            <div class="bloc-details" id="blocRegimeRQAP" hidden>
+
+                                <h3>Régime du RQAP</h3>
+
+                                <div class="champ-formulaire">
+
+                                    <label for="regimeRQAP">
+                                        Quel régime avez-vous choisi auprès du RQAP?
+                                    </label>
+
+                                    <select id="regimeRQAP" name="regimeRQAP">
+                                        <option value="" disabled selected>Choisir un régime</option>
+                                        <option value="base">Régime de base</option>
+                                        <option value="particulier">Régime particulier</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- =====================================
+                             ÉTAPE 6 — VÉRIFICATION
+                        ====================================== -->
+
+                        <section
+                            class="etape-formulaire"
+                            id="etapeVerification"
+                            data-etape="verification"
+                            hidden
+                        >
+
+                            <span class="etiquette-etape">
+                                DERNIÈRE ÉTAPE
+                            </span>
+
+                            <h2>Vérification de votre demande</h2>
+
+                            <p>
+                                Vérifiez les renseignements fournis
+                                et les lettres qui seront préparées.
+                            </p>
+
+                            <div id="resumeDemande"></div>
+
+                            <div id="lettresApplicables"></div>
+
+			<!-- TERMINER LA DEMANDE -->
+
+			<div class="zone-terminer-demande">
+
+			    <button
+				type="button"
+				id="boutonTerminerDemande"
+				class="bouton-terminer-demande"
+			    >
+				Terminer et fermer cette demande
+			    </button>
+
+			</div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- NAVIGATION -->
+
+                    <div class="navigation-formulaire">
+
+                        <button
+                            type="button"
+                            class="bouton-secondaire"
+                            id="boutonPrecedent"
+                            hidden
+                        >
+                            ← Précédent
+                        </button>
+
+                        <button
+                            type="button"
+                            class="bouton-principal"
+                            id="boutonContinuer"
+                            hidden
+                        >
+                            Continuer
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+		    <div class="zone-reinitialisation">
+			<button
+			    type="button"
+			    id="boutonReinitialiser"
+			>
+			    Réinitialiser le formulaire
+			</button>
+		    </div>
+
+                </div>
+
+            </section>
+
+<!-- =========================================
+         MODALES
+    ========================================== -->
+
+	<!-- MODALE DE RÉINITIALISATION -->
+
+	<div id="modaleReinitialisation" class="modale-overlay" hidden>
+
+	    <div
+	    	class="modale"
+	    	role="dialog"
+	    	aria-modal="true"
+		aria-labelledby="titreReinitialisation"
+	    >
+
+	        <div class="modale-icone modale-icone-avertissement" aria-hidden="true">
+		    !
+		</div>
+
+		<div class="modale-contenu">
+		    <h2 id="titreReinitialisation">
+			Réinitialiser le formulaire
+		    </h2>
+
+	 	    <p>
+	 	    	Toutes les informations saisies dans le formulaire seront supprimées.
+		    </p>
+
+		</div>
+
+		<div class="modale-actions">
+
+		    <button
+			type="button"
+			class="bouton-modale bouton-modale-secondaire"
+			id="boutonAnnulerReinitialisation"
+		    >
+			Annuler
+		    </button>
+
+	 	    <button
+			type="button"
+			class="bouton-modale bouton-modale-avertissement"
+			id="boutonConfirmerReinitialisation"
+		    >
+			Réinitialiser
+		    </button>
+
+		</div>
+
+	    </div>
+
+	</div>
+
+	<!-- MODALE DE REPRISE DU BROUILLON -->
+
+	<div id="fenetreBrouillon" class="modale-overlay" hidden>
+
+	<div
+	    class="modale modale-brouillon"
+	    role="dialog"
+	    aria-modal="true"
+	    aria-labelledby="titreBrouillon"
+	>
+
+	    <div class="modale-icone modale-icone-orientation" aria-hidden="true">
+		↻
+	    </div>
+
+	    <div class="modale-contenu">
+
+		<h2 id="titreBrouillon">Un brouillon a été retrouvé.</h2>
+
+		<p>
+		    Une demande précédente a été enregistrée sur cet ordinateur
+		    dans ce navigateur. Souhaitez-vous la reprendre ou commencer
+		    une nouvelle demande?
+		</p>
+
+	    </div>
+
+	    <div class="modale-actions actions-brouillon">
+
+		<button
+		    type="button"
+		    id="boutonNouvelleDemande"
+		    class="bouton-modale bouton-modale-secondaire"
+		>
+		    Nouvelle demande
+		</button>
+
+		<button
+		    type="button"
+		    id="boutonReprendreBrouillon"
+		    class="bouton-modale bouton-modale-principal"
+		>
+		    Reprendre
+		</button>
+
+		</div>
+
+	    </div>
+
+	</div>
+
+	<!-- MODALE DE CONFIRMATION D'UNE NOUVELLE DEMANDE -->
+
+	<div id="fenetreNouvelleDemande" class="modale-overlay" hidden>
+
+    	    <div class="modale">
+
+        	<div class="modale-icone modale-icone-avertissement">
+            	    !
+        	</div>
+
+        	<div class="modale-contenu">
+
+            	    <h2>Nouvelle demande</h2>
+
+            	    <p>
+                	Voulez-vous vraiment commencer une nouvelle demande?
+                	Le brouillon enregistré sera supprimé définitivement.
+            	    </p>
+
+        	</div>
+
+        	<div class="modale-actions">
+
+            	    <button
+                	type="button"
+                	id="boutonAnnulerNouvelleDemande"
+                	class="bouton-modale bouton-modale-secondaire"
+            	    >
+                	Annuler
+            	    </button>
+
+            	    <button
+                	type="button"
+                	id="boutonConfirmerNouvelleDemande"
+                	class="bouton-modale bouton-modale-avertissement"
+            	    >
+                	Nouvelle demande
+            	    </button>
+
+        	</div>
+
+    	    </div>
+
+	</div>
+
+
+	<!-- MODALE DE CONFIRMATION DE FIN DE DEMANDE -->
+
+	<div id="fenetreTerminerDemande" class="modale-overlay" hidden>
+
+	    <div
+		class="modale"
+		role="dialog"
+		aria-modal="true"
+		aria-labelledby="titreTerminerDemande"
+	    >
+
+		<div class="modale-icone modale-icone-avertissement" aria-hidden="true">
+		    !
+		</div>
+
+		<div class="modale-contenu">
+
+		    <h2 id="titreTerminerDemande">
+			Terminer cette demande?
+		    </h2>
+
+		    <p>
+                	Êtes-vous certain de vouloir terminer cette demande?
+                	Toutes les informations saisies et la signature seront
+                	supprimées. Vous ne pourrez pas récupérer ce brouillon.
+		    </p>
+
+		</div>
+
+		<div class="modale-actions">
+
+		    <button
+			type="button"
+			id="boutonAnnulerTerminerDemande"
+			class="bouton-modale bouton-modale-secondaire"
+		    >
+			Continuer ma demande
+		    </button>
+
+		    <button
+			type="button"
+			id="boutonConfirmerTerminerDemande"
+			class="bouton-modale bouton-modale-avertissement"
+		    >
+			Terminer ma demande
+		    </button>
+
+		</div>
+
+	    </div>
+	
+	</div>			
+
+        </main>
+
+
+        <!-- =====================================================
+             PIED DE PAGE
+        ====================================================== -->
+
+        <footer class="pied-page">
+
+            © SEHCN 2026 – Générateur de lettres
+
+        </footer>
+	<!-- LOGO POUR LE PDF -->
+	<img
+    	    src="https://sehcn.com/wp-content/uploads/sites/61/2026/11/logo.png"
+    	    id="logoPDF"
+    	    alt=""
+    	    crossorigin="anonymous"
+    	    style="display: none;"
+	>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script src="../../../dates.js"></script>
+	<script src="Lettres/001-A.js"></script>
+	<script src="Lettres/001-B.js"></script>
+	<script src="Lettres/002.js"></script>
+	<script src="Lettres/004.js"></script>
+	<script src="Lettres/005-A.js"></script>
+	<script src="Lettres/005-B.js"></script>
+	<script src="Lettres/006-A.js"></script>
+	<script src="Lettres/006-B.js"></script>
+	<script src="Lettres/007.js"></script>
+	<script src="Lettres/008.js"></script>
+	<script src="../../../generateurPDF.js"></script>
+	<script src="script.js"></script>
+	<script src="reinitialisation.js"></script>
+	<script src="autosauvegarde.js"></script>
+	<script src="../../coordonnees-partagees.js"></script>
+
+
+    </body>
+
+</html>

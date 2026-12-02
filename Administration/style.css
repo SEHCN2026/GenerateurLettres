@@ -1,0 +1,1306 @@
+/* ============================================================
+   1. VARIABLES ET PARAMÈTRES GÉNÉRAUX
+============================================================ */
+
+:root {
+    --couleur-fond: #eef1f5;
+    --couleur-surface: #ffffff;
+    --couleur-texte: #222222;
+    --couleur-secondaire: #606b78;
+    --couleur-bordure: #dce2e9;
+    --couleur-entete: #24364b;
+    --couleur-primaire: #315b87;
+    --couleur-primaire-survol: #24476d;
+    --couleur-primaire-fond: #e4ecfa;
+    --couleur-erreur: #b42318;
+    --couleur-erreur-fond: #fef0ef;
+    --couleur-succes: #18794e;
+    --couleur-succes-fond: #eaf7ef;
+    --couleur-avertissement: #946200;
+    --couleur-avertissement-fond: #fff7e5;
+    --rayon: 12px;
+    --ombre: 0 3px 12px rgba(30, 45, 65, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input,
+a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #77a8e8;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   2. EN-TÊTE
+============================================================ */
+
+header {
+    background-color: var(--couleur-entete);
+    color: #ffffff;
+    padding: 48px 0 52px;
+}
+
+header .conteneur {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.identite {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    display: block;
+    width: 100px;
+    height: 100px;
+    padding: 5px;
+    object-fit: contain;
+    flex: 0 0 auto;
+    background-color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+}
+
+.surtitre {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 650;
+    line-height: 1.2;
+}
+
+.description-entete {
+    max-width: 680px;
+    margin: 16px 0 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+}
+
+
+/* ============================================================
+   3. CONTENU PRINCIPAL
+============================================================ */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 42px 24px 48px;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin: 0 0 20px;
+    color: var(--couleur-entete);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+h3 {
+    margin: 0 0 15px;
+    color: var(--couleur-entete);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+h4 {
+    margin: 0 0 12px;
+    color: var(--couleur-entete);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+p {
+    margin-top: 0;
+}
+
+
+/* ============================================================
+   4. CARTES ET CONTENEURS
+============================================================ */
+
+.carte,
+#sectionConnexion,
+#sectionAdministration {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 28px;
+}
+
+.carte + .carte {
+    margin-top: 20px;
+}
+
+.separateur-section {
+    height: 1px;
+    margin: 25px 0;
+    background-color: var(--couleur-bordure);
+    border: none;
+}
+
+
+/* ============================================================
+   5. CONNEXION
+============================================================ */
+
+#sectionConnexion {
+    max-width: 450px;
+    margin: 60px auto;
+}
+
+#sectionConnexion h2 {
+    text-align: center;
+}
+
+#formulaireConnexion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#erreurConnexion {
+    margin-top: 12px;
+}
+
+
+/* ============================================================
+   6. BARRE D'ADMINISTRATION
+============================================================ */
+
+.barre-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.barre-actions h2 {
+    margin: 0;
+}
+
+#boutonDeconnexion {
+    flex-shrink: 0;
+}
+
+
+
+/* ============================================================
+   7. NAVIGATION PAR ONGLETS
+============================================================ */
+
+.navigation-onglets {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    margin: 30px 0 25px;
+    padding-bottom: 0;
+    border-bottom: 2px solid var(--couleur-bordure);
+}
+
+.onglet {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    position: relative;
+    margin-bottom: -2px;
+    padding: 13px 22px;
+    background-color: transparent;
+    color: var(--couleur-secondaire);
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 7px 7px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        color 0.2s,
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.onglet:hover {
+    background-color: #f3f6fa;
+    color: var(--couleur-primaire);
+}
+
+.onglet.actif {
+    background-color: #f3f6fa;
+    color: var(--couleur-primaire);
+    border-bottom-color: var(--couleur-primaire);
+}
+
+.icone-onglet {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.panneau-onglet {
+    animation: apparitionOnglet 0.2s ease;
+}
+
+@keyframes apparitionOnglet {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* ============================================================
+   8. SÉLECTION DES MODÈLES ET DES CLAUSES
+============================================================ */
+
+.selection-modele {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+#messageSelectionModele {
+    margin: 15px 0;
+    padding: 14px 16px;
+    background-color: #f3f6fa;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 8px;
+    color: var(--couleur-secondaire);
+}
+
+
+/* ============================================================
+   9. FORMULAIRES ET CHAMPS
+============================================================ */
+
+.formulaire-groupe,
+.champ-groupe,
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 17px;
+}
+
+label {
+    color: var(--couleur-entete);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    background-color: #ffffff;
+    color: var(--couleur-texte);
+    border: 1px solid #cbd3dd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--couleur-primaire);
+    box-shadow: 0 0 0 3px rgba(49, 91, 135, 0.12);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: #f0f2f5;
+    color: #7b8490;
+    cursor: not-allowed;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    min-width: auto;
+    margin: 0;
+    accent-color: var(--couleur-primaire);
+}
+
+input[type="checkbox"] + label {
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   10. ÉDITEURS DE MODÈLES ET DE CLAUSES
+============================================================ */
+
+#editeurModele {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+}
+
+.titre-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.titre-section h2 {
+    margin: 0 0 5px;
+}
+
+.titre-section p {
+    margin: 0;
+    color: var(--couleur-secondaire);
+}
+
+.icone-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    background-color: var(--couleur-primaire-fond);
+    color: var(--couleur-primaire);
+    font-size: 23px;
+}
+
+.groupe-champs {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+.groupe-champs:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.aide {
+    color: var(--couleur-secondaire);
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   11. LISTES DE DESTINATAIRES ET DE PARAGRAPHES
+============================================================ */
+
+.liste-edition {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.ligne-edition {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ligne-edition input,
+.ligne-edition textarea {
+    flex: 1;
+}
+
+.ligne-edition textarea {
+    min-height: 85px;
+}
+
+.champ-edition {
+    flex: 1;
+}
+
+.bouton-supprimer {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background-color: var(--couleur-erreur-fond);
+    color: var(--couleur-erreur);
+    border: 1px solid #f1c9c5;
+    border-radius: 7px;
+    font-size: 19px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton-supprimer:hover {
+    background-color: #fbdedb;
+}
+
+.bouton-ajouter {
+    margin-top: 5px;
+    padding: 8px 13px;
+    background-color: #edf2f8;
+    color: var(--couleur-primaire);
+    border: 1px solid #d5dfeb;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton-ajouter:hover {
+    background-color: #dfe9f4;
+}
+
+
+/* ============================================================
+   12. FORMULAIRES DE L'EMPLOYEUR
+============================================================ */
+
+.bloc-fichier {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 22px 0;
+    padding: 18px;
+    background-color: #f7f9fc;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 9px;
+}
+
+.icone-fichier {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background-color: #e9eef6;
+    border-radius: 8px;
+    font-size: 25px;
+}
+
+.information-fichier {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.information-fichier strong {
+    color: var(--couleur-texte);
+    font-size: 15px;
+}
+
+.information-fichier span {
+    overflow-wrap: anywhere;
+    color: var(--couleur-secondaire);
+    font-size: 13px;
+}
+
+.statut-fichier {
+    font-weight: 600;
+}
+
+.actions-fichier {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.bouton-danger {
+    background-color: #fff;
+    color: #b42318;
+    border: 1px solid #d92d20;
+}
+
+.bouton-danger:hover {
+    background-color: #fef3f2;
+}
+
+.apercu-fichier {
+    margin-top: 28px;
+}
+
+.entete-apercu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.entete-apercu h3 {
+    margin: 0;
+}
+
+#visualiseurMutation {
+    display: block;
+    width: 100%;
+    height: 650px;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 8px;
+}
+
+/* ============================================================
+   13. BARRE DE BOUTONS
+============================================================ */
+
+.actions-editeur {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+button {
+    font-family: inherit;
+}
+
+.bouton-principal,
+#boutonConnexion,
+#boutonEnregistrerModele,
+#boutonConfirmerModale {
+    padding: 11px 20px;
+    background-color: var(--couleur-primaire);
+    color: #ffffff;
+    border: 1px solid var(--couleur-primaire);
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.bouton-principal:hover,
+#boutonConnexion:hover,
+#boutonEnregistrerModele:hover,
+#boutonConfirmerModale:hover {
+    background-color: var(--couleur-primaire-survol);
+    border: 1px solid var(--couleur-primaire-survol);
+}
+
+.bouton-secondaire,
+#boutonAnnulerModifications,
+#boutonAnnulerModale {
+    padding: 11px 20px;
+    background-color: #ffffff;
+    color: var(--couleur-entete);
+    border: 1px solid #cbd3dd;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bouton-secondaire:hover,
+#boutonAnnulerModifications:hover,
+#boutonAnnulerModale:hover {
+    background-color: #f1f4f8;
+}
+
+.bouton-danger {
+    padding: 11px 20px;
+    background-color: var(--couleur-erreur);
+    color: #ffffff;
+    border: 1px solid var(--couleur-erreur);
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bouton-danger:hover {
+    background-color: #8f1c13;
+}
+
+
+
+/* ============================================================
+   13. DISPONIBILITÉ DES DÉMARCHES
+============================================================ */
+
+.bloc-disponibilite {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin: 22px 0;
+    padding: 20px;
+    background-color: #f7f9fc;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 9px;
+}
+
+.information-disponibilite {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.information-disponibilite strong {
+    color: var(--couleur-texte);
+    font-size: 15px;
+}
+
+.controles-disponibilite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.controle-automatique {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--couleur-secondaire);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.controle-automatique input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--couleur-primaire);
+    cursor: pointer;
+}
+
+/* COMMUTATEUR IPHONE */
+
+.commutateur-disponibilite {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 52px;
+    height: 30px;
+    flex-shrink: 0;
+    padding: 3px;
+    background-color: #c7cbd1;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.commutateur-disponibilite.actif {
+    background-color: #34c759;
+}
+
+.curseur-commutateur {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transform: translateX(0);
+    transition: transform 0.25s ease;
+}
+
+.commutateur-disponibilite.actif .curseur-commutateur {
+    transform: translateX(22px);
+}
+
+.commutateur-disponibilite:disabled {
+    background-color: #e0e3e7;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.statut-disponibilite {
+    min-width: 65px;
+    color: var(--couleur-succes);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.statut-disponibilite.inactif {
+    color: var(--couleur-secondaire);
+}
+
+/* PARAMÈTRES AUTOMATIQUES */
+
+.parametres-automatiques {
+    margin-top: 25px;
+    padding: 22px;
+    background-color: #f7f9fc;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 9px;
+}
+
+.parametres-automatiques h3 {
+    margin-bottom: 10px;
+}
+
+.parametres-automatiques .selection-modele {
+    margin-top: 20px;
+}
+
+.parametres-automatiques .champ:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   FIN DISPONIBILITÉ DES DÉMARCHES
+============================================================ */
+
+
+
+/* ============================================================
+   14. MESSAGES
+============================================================ */
+
+.message {
+    margin: 12px 0;
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message-erreur,
+.message.erreur {
+    color: var(--couleur-erreur);
+    background-color: #fff8f7;
+    border-left: 3px solid var(--couleur-erreur);
+}
+
+.message-succes,
+.message.succes {
+    color: var(--couleur-succes);
+    background-color: #f5faf6;
+    border-left: 3px solid var(--couleur-succes);
+}
+
+.message-avertissement {
+    color: var(--couleur-avertissement);
+    background-color: #fffbf1;
+    border-left: 3px solid var(--couleur-avertissement);
+}
+
+.panneau-information {
+    margin: 15px 0;
+    padding: 14px 16px;
+    background-color: #e7edf4;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 8px;
+    color: var(--couleur-secondaire);
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #edf2f8;
+    color: var(--couleur-primaire);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   15. MODALE DE CONFIRMATION
+============================================================ */
+
+.fond-modale {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(20, 32, 46, 0.58);
+}
+
+.modale {
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    background-color: #ffffff;
+    border-radius: var(--rayon);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+#titreModale {
+    margin: 0 0 15px;
+    color: var(--couleur-entete);
+    font-size: 20px;
+}
+
+#texteModale {
+    margin-bottom: 20px;
+    color: var(--couleur-texte);
+}
+
+.actions-modale {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* ============================================================
+   16. PIED DE PAGE
+============================================================ */
+
+footer {
+    margin-top: 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--couleur-bordure);
+    background-color: #ffffff;
+    color: var(--couleur-secondaire);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: var(--couleur-primaire);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   17. DISPONIBILITÉ – ALIGNEMENT DES CHAMPS DE DATES
+============================================================ */
+
+.parametres-automatiques .selection-modele {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.parametres-automatiques .selection-modele .champ {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.parametres-automatiques .selection-modele .champ label {
+    display: flex;
+    align-items: flex-end;
+    min-height: 42px;
+    margin-bottom: 6px;
+}
+
+.parametres-automatiques .selection-modele .champ input {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Champ visible généré par Flatpickr */
+
+.parametres-automatiques .selection-modele .champ .flatpickr-input {
+    width: 100%;
+}
+
+
+/* ============================================================
+   DÉMARCHES INDISPONIBLES
+============================================================ */
+
+.demarche-indisponible {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
+.demarche-indisponible * {
+    cursor: not-allowed !important;
+}
+
+input:disabled,
+button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   18. RESPONSIVE
+============================================================ */
+
+
+/* ============================================================
+   TABLETTES ET PETITS ÉCRANS
+============================================================ */
+
+@media (max-width: 900px) {
+
+    main {
+        width: calc(100% - 36px);
+        margin: 30px auto;
+    }
+
+    #sectionConnexion,
+    #sectionAdministration,
+    .carte {
+        padding: 24px;
+    }
+
+    .selection-modele {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+}
+
+
+/* ============================================================
+   TÉLÉPHONES
+============================================================ */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 28px 18px;
+    }
+
+    header .conteneur {
+        width: 100%;
+        padding: 0;
+    }
+
+    .identite {
+        gap: 14px;
+    }
+
+    .logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    header .surtitre {
+        font-size: 11px;
+    }
+
+    .description-entete {
+        font-size: 13px;
+    }
+
+    main {
+        width: calc(100% - 28px);
+        margin: 24px auto;
+    }
+
+    #sectionConnexion,
+    #sectionAdministration,
+    .carte {
+        padding: 20px;
+    }
+
+    #sectionConnexion {
+        margin: 30px auto;
+    }
+
+    .titre-section {
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .icone-section {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .titre-section h2 {
+        font-size: 20px;
+    }
+
+    .titre-section p {
+        font-size: 14px;
+    }
+
+    .barre-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .barre-actions h2 {
+        font-size: 21px;
+    }
+
+    #boutonDeconnexion {
+        width: 100%;
+    }
+
+    #editeurModele {
+        padding: 18px;
+    }
+
+    .entete-editeur {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .selection-modele {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ligne-edition {
+        gap: 7px;
+    }
+
+    .bouton-supprimer {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .actions-editeur {
+        flex-direction: column;
+    }
+
+    .actions-editeur button {
+        width: 100%;
+    }
+
+    .actions-modale {
+        flex-direction: column-reverse;
+    }
+
+    .actions-modale button {
+        width: 100%;
+    }
+
+    .navigation-onglets {
+        gap: 2px;
+        margin: 22px 0;
+        overflow-x: auto;
+    }
+
+    .onglet {
+        flex: 1 0 auto;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .icone-onglet {
+        font-size: 16px;
+    }
+
+    .actions-fichier {
+        flex-direction: column;
+    }
+
+    .actions-fichier .bouton {
+        width: 100%;
+    }
+
+    #visualiseurMutation {
+        height: 500px;
+    }
+
+    .bloc-disponibilite {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .controles-disponibilite {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .parametres-automatiques {
+        padding: 16px;
+    }
+
+    .parametres-automatiques .selection-modele {
+        grid-template-columns: 1fr;
+    }
+
+    .parametres-automatiques .selection-modele .champ label {
+        min-height: auto;
+    }
+
+
+}
+
+
+/* ============================================================
+   TRÈS PETITS ÉCRANS
+============================================================ */
+
+@media (max-width: 420px) {
+
+    header {
+        padding: 24px 15px;
+    }
+
+    .identite {
+        gap: 11px;
+    }
+
+    .logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    header .surtitre {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+    }
+
+    .description-entete {
+        font-size: 12px;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        margin: 18px auto;
+    }
+
+    #sectionConnexion,
+    #sectionAdministration,
+    .carte {
+        padding: 16px;
+    }
+
+    .titre-section {
+        gap: 10px;
+    }
+
+    .icone-section {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .titre-section h2 {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    #editeurModele {
+        padding: 14px;
+    }
+
+    .ligne-edition {
+        flex-wrap: wrap;
+    }
+
+    .ligne-edition input,
+    .ligne-edition textarea {
+        min-width: 0;
+    }
+
+    .bouton-supprimer {
+        width: 34px;
+        height: 34px;
+    }
+
+}
